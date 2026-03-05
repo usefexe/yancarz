@@ -3,12 +3,12 @@ export default {
   darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
+    colors: {
+      primary: "#10a24b",
+      "background-light": "#f6f8f7",
+      "background-dark": "#112117",
+    },
     extend: {
-      colors: {
-        primary: "#10a24b",
-        "background-light": "#f6f8f7",
-        "background-dark": "#112117",
-      },
       fontFamily: {
         display: ["Inter"],
       },

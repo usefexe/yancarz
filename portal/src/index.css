@@ -1,1 +1,18 @@
 @import "tailwindcss";
+/* Primary color */
+.bg-primary {
+  background-color: #10a24b;
+}
+
+.text-primary {
+  color: #10a24b;
+}
+
+/* Backgrounds */
+.bg-background-light {
+  background-color: #f6f8f7;
+}
+
+.bg-background-dark {
+  background-color: #112117;
+}
