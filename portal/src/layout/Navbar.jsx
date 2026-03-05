@@ -11,9 +11,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <NavLink to="/" className="flex items-center gap-2 text-primary" >
-          <span className="material-symbols-outlined text-3xl font-bold">
-            directions_car
-          </span>
+         
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
             YaanCarz
           </h2>

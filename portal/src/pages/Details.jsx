@@ -3,50 +3,90 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 const CARS = [
   {
     id: 1,
-    name: "Dacia Duster",
     category: "SUV",
     fuel: "Diesel",
+    name: "Dacia Duster",
     agency: "YaanExpress",
     agencyLogo: "https://placehold.co/32x32/10a24b/ffffff/png?text=Y",
     rating: 4.6,
     reviews: 128,
     pricePerDay: 450,
     total: 1350,
-    imageGradient: "from-slate-300 to-slate-400",
-    characteristics: [
-      { label: "Transmission", value: "Manuelle", icon: "settings" },
-      { label: "Carburant", value: "Diesel", icon: "local_gas_station" },
-      { label: "Places", value: "5", icon: "group" },
-      { label: "Climatisation", value: "Oui", icon: "ac_unit" },
-      { label: "Kilométrage", value: "Illimité", icon: "route" },
-    ],
-    highlights: [
-      "Annulation gratuite jusqu’à 24h avant le départ",
-      "Assistance 24/7 incluse",
-      "Paiement sécurisé",
+    promo: null,
+    image: "/dacia.jpg",
+    specs: [
+      { icon: "group", label: "5" },
+      { icon: "settings", label: "Manu." },
+      { icon: "luggage", label: "2" },
+      { icon: "ac_unit", label: "Oui" },
     ],
   },
   {
     id: 2,
-    name: "Renault Clio 5",
     category: "CITADINE",
     fuel: "Diesel",
+    name: "Renault Clio 5",
     agency: "Budget Maroc",
     agencyLogo: "https://placehold.co/32x32/2563eb/ffffff/png?text=B",
     rating: 4.8,
     reviews: 85,
     pricePerDay: 295,
     total: 885,
-    imageGradient: "from-blue-300 to-blue-400",
-    characteristics: [
-      { label: "Transmission", value: "Manuelle", icon: "settings" },
-      { label: "Carburant", value: "Diesel", icon: "local_gas_station" },
-      { label: "Places", value: "5", icon: "group" },
-      { label: "Climatisation", value: "Oui", icon: "ac_unit" },
-      { label: "Kilométrage", value: "200 km/jour", icon: "speed" },
+    promo: { label: "PROMO -15%", oldPrice: 350 },
+    image: "/clio.jpg",
+    specs: [
+      { icon: "group", label: "5" },
+      { icon: "settings", label: "Manu." },
+      { icon: "luggage", label: "1" },
+      { icon: "verified", label: "Annulation Gratuite", highlight: true },
     ],
-    highlights: ["Offre promo -15%", "Annulation gratuite", "Service rapide en agence"],
   },
+  {
+    id: 3,
+    category: "PREMIUM SUV",
+    fuel: "Diesel",
+    name: "VW Tiguan R-Line",
+    agency: "Hertz Morocco",
+    agencyLogo: "https://placehold.co/32x32/dc2626/ffffff/png?text=H",
+    rating: 4.9,
+    reviews: 42,
+    pricePerDay: 850,
+    total: 2550,
+    promo: null,
+    image: "/VW Tiguan R-Line.jpg",
+    specs: [
+      { icon: "group", label: "5" },
+      { icon: "settings_input_component", label: "Auto.", highlight: true },
+      { icon: "luggage", label: "3" },
+      { icon: "no_food", label: "Hybride" },
+    ],
+  },
+  {
+    id: 4,
+    category: "CITADINE",
+    fuel: "Essence",
+    name: "Hyundai i10",
+    agency: "Roc-a-Car",
+    agencyLogo: "https://placehold.co/32x32/f59e0b/ffffff/png?text=R",
+    rating: 4.5,
+    reviews: 210,
+    pricePerDay: 250,
+    total: 750,
+    promo: null,
+    image: "/Hyundai i10.jpg",
+    specs: [
+      { icon: "group", label: "4" },
+      { icon: "settings", label: "Manu." },
+      { icon: "luggage", label: "1" },
+      { icon: "ac_unit", label: "Oui" },
+    ],
+  },
+];
+
+const DEFAULT_HIGHLIGHTS = [
+  "Annulation gratuite selon conditions",
+  "Assistance 24/7",
+  "Paiement sécurisé",
 ];
 
 export default function Details() {
@@ -66,7 +106,9 @@ export default function Details() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
-            to={`/search?city=${encodeURIComponent(city)}&from=${from}&fromTime=${fromTime}&to=${to}&toTime=${toTime}`}
+            to={`/search?city=${encodeURIComponent(
+              city
+            )}&from=${from}&fromTime=${fromTime}&to=${to}&toTime=${toTime}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300"
           >
             <span className="material-symbols-outlined text-lg">arrow_back</span>
@@ -74,8 +116,13 @@ export default function Details() {
           </Link>
 
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            <span className="material-symbols-outlined mr-1 align-text-bottom text-lg text-primary">location_on</span>
-            {city} — <span className="text-slate-500">{from} {fromTime} → {to} {toTime}</span>
+            <span className="material-symbols-outlined mr-1 align-text-bottom text-lg text-primary">
+              location_on
+            </span>
+            {city} —{" "}
+            <span className="text-slate-500">
+              {from} {fromTime} → {to} {toTime}
+            </span>
           </div>
         </div>
 
@@ -83,9 +130,18 @@ export default function Details() {
           <section className="lg:col-span-8">
             <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                <div className={`h-full w-full bg-gradient-to-br ${car.imageGradient}`} />
+                {/* ✅ Real image */}
+                <img
+                  src={car.image}
+                  alt={car.name}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+
                 <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
-                  <span className="material-symbols-outlined text-[14px] text-yellow-400">star</span>
+                  <span className="material-symbols-outlined text-[14px] text-yellow-400">
+                    star
+                  </span>
                   {car.rating} ({car.reviews} avis)
                 </div>
               </div>
@@ -94,43 +150,72 @@ export default function Details() {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-primary">{car.category}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
+                        {car.category}
+                      </span>
                       <span className="h-1 w-1 rounded-full bg-slate-300" />
-                      <span className="text-[10px] font-bold text-slate-400">{car.fuel}</span>
+                      <span className="text-[10px] font-bold text-slate-400">
+                        {car.fuel}
+                      </span>
                     </div>
-                    <h1 className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{car.name}</h1>
+                    <h1 className="mt-2 text-2xl font-black text-slate-900 dark:text-white">
+                      {car.name}
+                    </h1>
                   </div>
 
                   <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1 dark:bg-slate-800">
-                    <img alt="Agency Logo" className="h-4 w-4 rounded-sm" src={car.agencyLogo} />
-                    <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400">{car.agency}</span>
+                    <img
+                      alt="Agency Logo"
+                      className="h-4 w-4 rounded-sm"
+                      src={car.agencyLogo}
+                    />
+                    <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                      {car.agency}
+                    </span>
                   </div>
                 </div>
 
+                {/* ✅ Use specs as characteristics */}
                 <div className="mt-6">
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-white">Caractéristiques principales</h2>
+                  <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Caractéristiques principales
+                  </h2>
+
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {car.characteristics.map((it) => (
+                    {car.specs.map((s, idx) => (
                       <div
-                        key={it.label}
+                        key={`${car.id}-spec-${idx}`}
                         className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-800"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="material-symbols-outlined text-primary">{it.icon}</span>
-                          <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{it.label}</span>
+                          <span
+                            className={`material-symbols-outlined ${
+                              s.highlight ? "text-primary" : "text-slate-500"
+                            }`}
+                          >
+                            {s.icon}
+                          </span>
+                          <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                            {s.label}
+                          </span>
                         </div>
-                        <span className="text-sm font-bold text-slate-900 dark:text-white">{it.value}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
+                {/* ✅ Fallback highlights */}
                 <div className="mt-6">
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-white">Points forts</h2>
+                  <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Points forts
+                  </h2>
+
                   <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                    {car.highlights.map((h) => (
+                    {DEFAULT_HIGHLIGHTS.map((h) => (
                       <li key={h} className="flex items-start gap-2">
-                        <span className="material-symbols-outlined mt-[1px] text-primary">check_circle</span>
+                        <span className="material-symbols-outlined mt-[1px] text-primary">
+                          check_circle
+                        </span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -143,12 +228,16 @@ export default function Details() {
           <aside className="lg:col-span-4">
             <div className="sticky top-24 space-y-4">
               <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Récapitulatif</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  Récapitulatif
+                </h3>
 
                 <div className="mt-4 space-y-3 text-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-slate-500">Ville</span>
-                    <span className="font-bold text-slate-900 dark:text-white">{city}</span>
+                    <span className="font-bold text-slate-900 dark:text-white">
+                      {city}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-slate-500">Dates & heures</span>
@@ -162,18 +251,23 @@ export default function Details() {
                   <div className="h-px bg-slate-100 dark:bg-slate-800" />
 
                   <div>
-                    <p className="text-[10px] font-medium text-slate-400">À partir de</p>
+                    <p className="text-[10px] font-medium text-slate-400">
+                      À partir de
+                    </p>
                     <p className="text-2xl font-black text-primary">
                       {car.pricePerDay} MAD
-                      <span className="text-sm font-semibold text-slate-400">/jour</span>
+                      <span className="text-sm font-semibold text-slate-400">
+                        /jour
+                      </span>
                     </p>
-                    <p className="text-xs font-semibold text-slate-500">Total estimé : {car.total} MAD</p>
+                    <p className="text-xs font-semibold text-slate-500">
+                      Total estimé : {car.total} MAD
+                    </p>
                   </div>
                 </div>
 
-                {/* CTA (for now just placeholder) */}
                 <Link
-                  to={`/profile`}
+                  to="/profile"
                   className="mt-4 block w-full rounded-xl bg-primary py-3 text-center font-bold text-white transition-all hover:bg-primary/90"
                 >
                   Réserver maintenant

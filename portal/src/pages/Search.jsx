@@ -13,7 +13,7 @@ const CARS = [
     pricePerDay: 450,
     total: 1350,
     promo: null,
-    imageGradient: "from-slate-300 to-slate-400",
+    image: "/dacia.jpg",
     specs: [
       { icon: "group", label: "5" },
       { icon: "settings", label: "Manu." },
@@ -33,7 +33,7 @@ const CARS = [
     pricePerDay: 295,
     total: 885,
     promo: { label: "PROMO -15%", oldPrice: 350 },
-    imageGradient: "from-blue-300 to-blue-400",
+    image: "/clio.jpg",
     specs: [
       { icon: "group", label: "5" },
       { icon: "settings", label: "Manu." },
@@ -53,7 +53,7 @@ const CARS = [
     pricePerDay: 850,
     total: 2550,
     promo: null,
-    imageGradient: "from-gray-400 to-gray-500",
+    image: "/VW Tiguan R-Line.jpg", // ⚠️ إذا الاسم فيه spaces خاص يطابق
     specs: [
       { icon: "group", label: "5" },
       { icon: "settings_input_component", label: "Auto.", highlight: true },
@@ -73,7 +73,7 @@ const CARS = [
     pricePerDay: 250,
     total: 750,
     promo: null,
-    imageGradient: "from-red-300 to-pink-400",
+    image: "/Hyundai i10.jpg", // ⚠️ إذا الاسم فيه spaces خاص يطابق
     specs: [
       { icon: "group", label: "4" },
       { icon: "settings", label: "Manu." },
@@ -82,7 +82,6 @@ const CARS = [
     ],
   },
 ];
-
 function formatDateRange(from, to) {
   if (!from || !to) return "Du — au —";
   const [yf, mf, df] = from.split("-");
@@ -235,13 +234,18 @@ export default function Search() {
               key={car.id}
               className="group flex flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
             >
-              <div className="relative h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
-                <div className={`h-full w-full bg-gradient-to-br ${car.imageGradient} transition-transform duration-500 group-hover:scale-105`} />
-                {car.promo?.label ? (
-                  <div className="absolute left-3 top-3 rounded-md bg-primary px-2 py-1 text-[10px] font-bold text-white shadow-sm">
-                    {car.promo.label}
-                  </div>
-                ) : null}
+             <div className="relative h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+  <img
+    src={car.image}
+    alt={car.name}
+    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    loading="lazy"
+  />
+  {car.promo?.label ? (
+    <div className="absolute left-3 top-3 rounded-md bg-primary px-2 py-1 text-[10px] font-bold text-white shadow-sm">
+      {car.promo.label}
+    </div>
+  ) : null}
                 <button
                   type="button"
                   className="absolute right-3 top-3 cursor-pointer rounded-full bg-white/90 p-1.5 text-slate-400 shadow-sm hover:text-primary dark:bg-slate-800/90"
@@ -296,7 +300,7 @@ export default function Search() {
                       <p className="text-[11px] font-semibold text-slate-500">Total : {car.total} MAD</p>
                     </div>
 
-                    {/* IMPORTANT: match your route => details/:id */}
+                    
                     <Link
                       to={`/details/${car.id}?city=${encodeURIComponent(city)}&from=${from}&fromTime=${fromTime}&to=${to}&toTime=${toTime}`}
                       className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-primary/90"

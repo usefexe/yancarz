@@ -15,11 +15,10 @@ export default function Home() {
               Comparez les offres des meilleures agences au Maroc et réservez votre véhicule idéal en quelques clics.
             </p>
           </div>
-
           {/* Search Form */}
           <div className="mx-auto max-w-5xl rounded-2xl border border-slate-100 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900 lg:p-8">
             <form
-              className="space-y-4 lg:grid lg:grid-cols-12 lg:gap-4 lg:space-y-0"
+              className="space-y-4 lg:grid lg:grid-cols-12 lg:items-end lg:gap-4 lg:space-y-0"
               onSubmit={(e) => {
                 e.preventDefault();
                 const fd = new FormData(e.currentTarget);
@@ -61,7 +60,7 @@ export default function Home() {
                   </span>{" "}
                   Date de départ
                 </label>
-                <div className="flex gap-2">
+                <div className="flex gap-2 mr-2">
                   <input
                     type="date"
                     name="from"
@@ -74,7 +73,8 @@ export default function Home() {
                     className="w-24 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
                     {[
-                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+                      "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00",
+                      "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00",
                     ].map((t) => (
                       <option key={t} value={t}>
                         {t}
@@ -85,7 +85,7 @@ export default function Home() {
               </div>
 
               {/* Return */}
-              <div className="lg:col-span-3">
+              <div className="lg:col-span-3 gap-2">
                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
                     event
@@ -105,7 +105,8 @@ export default function Home() {
                     className="w-24 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
                     {[
-                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+                      "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00",
+                      "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00",
                     ].map((t) => (
                       <option key={t} value={t}>
                         {t}
@@ -116,7 +117,7 @@ export default function Home() {
               </div>
 
               {/* Button */}
-              <div className="lg:col-span-3 flex items-end">
+              <div className="lg:col-span-3 lg:pl-3">
                 <button
                   type="submit"
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90"
@@ -178,16 +179,19 @@ export default function Home() {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
-              { city: "Casablanca", price: "250", gradient: "from-slate-300 to-slate-400" },
-              { city: "Marrakech", price: "280", gradient: "from-orange-300 to-red-400" },
-              { city: "Agadir", price: "220", gradient: "from-blue-300 to-cyan-400" },
+              { city: "Casablanca", price: "250", gradient: "/casablanca.jpg" },
+              { city: "Marrakech", price: "280", gradient: "/marakech.jpg" },
+              { city: "Agadir", price: "220", gradient: "/agadir.jpg" },
             ].map((c) => (
               <Link
                 key={c.city}
                 to={`/search?city=${encodeURIComponent(c.city)}&from=2026-03-12&fromTime=09:00&to=2026-03-15&toTime=18:00`}
                 className="group relative aspect-[4/3] overflow-hidden rounded-2xl"
               >
-                <div className={`h-full w-full bg-gradient-to-br ${c.gradient} transition-transform duration-500 group-hover:scale-105`} />
+                <div
+                  className="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{ backgroundImage: `url(${c.gradient})` }}
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute bottom-4 left-4 text-white">
                   <h3 className="text-xl font-bold">{c.city}</h3>
