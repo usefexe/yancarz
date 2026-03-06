@@ -267,7 +267,7 @@ export default function Details() {
                 </div>
 
                 <Link
-                  to="/profile"
+                  to={`/reservation/info/${id}?city=${city}&from=${from}&fromTime=${fromTime}&to=${to}&toTime=${toTime}`}
                   className="mt-4 block w-full rounded-xl bg-primary py-3 text-center font-bold text-white transition-all hover:bg-primary/90"
                 >
                   Réserver maintenant
