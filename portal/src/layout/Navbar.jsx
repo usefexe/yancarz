@@ -13,7 +13,7 @@ export default function Navbar() {
         <NavLink to="/" className="flex items-center gap-2 text-primary" >
          
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-            YaanCarz
+            YanCarz
           </h2>
         </NavLink>
 
