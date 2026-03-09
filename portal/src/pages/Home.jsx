@@ -1,10 +1,66 @@
-// src/pages/Home.jsx
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+const FALLBACK_CITIES = [
+  "Casablanca",
+  "Rabat",
+  "Marrakech",
+  "Agadir",
+  "Tanger",
+  "Fès",
+];
 
 export default function Home() {
+  const [cities, setCities] = useState(FALLBACK_CITIES);
+  const [loadingCities, setLoadingCities] = useState(true);
+
+  useEffect(() => {
+    async function fetchCities() {
+      try {
+        const res = await fetch("https://yancarz-be.azurewebsites.net/api/Cities");
+        if (!res.ok) {
+          throw new Error("Failed to fetch cities");
+        }
+
+        const data = await res.json();
+
+        // ila backend kayrj3 array d strings
+        if (Array.isArray(data) && data.length > 0) {
+          setCities(data);
+          return;
+        }
+
+        // ila backend kayrj3 array d objects
+        if (
+          Array.isArray(data) &&
+          data.length > 0 &&
+          typeof data[0] === "object"
+        ) {
+          const mappedCities = data
+            .map((item) => item.name || item.cityName || item.label)
+            .filter(Boolean);
+
+          if (mappedCities.length > 0) {
+            setCities(mappedCities);
+            return;
+          }
+        }
+
+        // ila array khawya, khlli fallback
+        setCities(FALLBACK_CITIES);
+      } catch (error) {
+        console.error("Error fetching cities:", error);
+        setCities(FALLBACK_CITIES);
+      } finally {
+        setLoadingCities(false);
+      }
+    }
+
+    fetchCities();
+  }, []);
+
   return (
     <main className="flex-1">
-      {/* Hero */}
       <section className="relative bg-gradient-to-br from-primary/10 via-background-light to-primary/5 dark:from-primary/5 dark:via-background-dark dark:to-primary/10 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-3xl text-center">
@@ -15,7 +71,7 @@ export default function Home() {
               Comparez les offres des meilleures agences au Maroc et réservez votre véhicule idéal en quelques clics.
             </p>
           </div>
-          {/* Search Form */}
+
           <div className="mx-auto max-w-5xl rounded-2xl border border-slate-100 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900 lg:p-8">
             <form
               className="space-y-4 lg:grid lg:grid-cols-12 lg:items-end lg:gap-4 lg:space-y-0"
@@ -23,10 +79,12 @@ export default function Home() {
                 e.preventDefault();
                 const fd = new FormData(e.currentTarget);
                 const params = new URLSearchParams();
+
                 ["city", "from", "fromTime", "to", "toTime"].forEach((k) => {
                   const v = fd.get(k);
                   if (v) params.set(k, String(v));
                 });
+
                 window.location.href = `/search?${params.toString()}`;
               }}
             >
@@ -38,54 +96,59 @@ export default function Home() {
                   </span>{" "}
                   Ville
                 </label>
+
                 <select
                   name="city"
-                  defaultValue="Casablanca"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  defaultValue={cities[0] || "Casablanca"}
+                  disabled={loadingCities}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
-                  <option value="Casablanca">Casablanca</option>
-                  <option value="Rabat">Rabat</option>
-                  <option value="Marrakech">Marrakech</option>
-                  <option value="Agadir">Agadir</option>
-                  <option value="Tanger">Tanger</option>
-                  <option value="Fès">Fès</option>
+                  {loadingCities ? (
+                    <option>Chargement...</option>
+                  ) : (
+                    cities.map((city) => (
+                      <option key={city} value={city}>
+                        {city}
+                      </option>
+                    ))
+                  )}
                 </select>
               </div>
 
               {/* Pickup */}
-              <div className="lg:col-span-3">
-                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                  <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
-                    calendar_today
-                  </span>{" "}
-                  Date de départ
-                </label>
-                <div className="flex gap-2 mr-2">
-                  <input
-                    type="date"
-                    name="from"
-                    defaultValue="2026-03-12"
-                    className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  />
-                  <select
-                    name="fromTime"
-                    defaultValue="09:00"
-                    className="w-24 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  >
-                    {[
-                      "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00",
-                      "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00",
-                    ].map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
+             <div className="lg:col-span-3">
+  <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+    <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
+      calendar_today
+    </span>{" "}
+    Date de départ
+  </label>
+  <div className="flex gap-2">
+    <input
+      type="date"
+      name="from"
+      defaultValue="2026-03-12"
+      className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+    />
+    <select
+      name="fromTime"
+      defaultValue="09:00"
+      className="w-24 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+    >
+      {[
+        "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
+        "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+      ].map((t) => (
+        <option key={t} value={t}>
+          {t}
+        </option>
+      ))}
+    </select>
+  </div>
+</div>
 
               {/* Return */}
-              <div className="lg:col-span-3 gap-2">
+              <div className="lg:col-span-3 gap-3">
                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
                     event
@@ -105,8 +168,8 @@ export default function Home() {
                     className="w-24 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
                     {[
-                      "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00",
-                      "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00",
+                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
+                      "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
                     ].map((t) => (
                       <option key={t} value={t}>
                         {t}

@@ -1,18 +1,17 @@
 @import "tailwindcss";
-/* Primary color */
-.bg-primary {
-  background-color: #10a24b;
-}
 
-.text-primary {
-  color: #10a24b;
-}
+@theme {
+  /* colors */
+  --color-primary: #10a24b;
+  --color-background-light: #f6f8f7;
+  --color-background-dark: #112117;
 
-/* Backgrounds */
-.bg-background-light {
-  background-color: #f6f8f7;
-}
+  /* font */
+  --font-display: "Inter", sans-serif;
 
-.bg-background-dark {
-  background-color: #112117;
+  /* border radius */
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
 }
