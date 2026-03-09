@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSelector } from "react-redux";
+import { Navigate, useSearchParams } from "react-router-dom";
+
 import ProfileSidebar from "../components/profile/ProfileSidebar";
 import ReservationsTab from "../components/profile/ReservationsTab";
 import PersonalInfoTab from "../components/profile/PersonalInfoTab";
@@ -6,7 +9,19 @@ import DocumentsTab from "../components/profile/DocumentsTab";
 import PreferencesTab from "../components/profile/PreferencesTab";
 
 export default function Profile() {
-  const [activeTab, setActiveTab] = useState("reservations");
+  const { isAuthenticated } = useSelector((state) => state.auth);
+  const [searchParams] = useSearchParams();
+
+  const tabFromUrl = searchParams.get("tab") || "profile";
+  const [activeTab, setActiveTab] = useState(tabFromUrl);
+
+  useEffect(() => {
+    setActiveTab(tabFromUrl);
+  }, [tabFromUrl]);
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
 
   function renderTab() {
     switch (activeTab) {
@@ -19,7 +34,7 @@ export default function Profile() {
       case "preferences":
         return <PreferencesTab />;
       default:
-        return <ReservationsTab />;
+        return <PersonalInfoTab />;
     }
   }
 
@@ -28,7 +43,9 @@ export default function Profile() {
       <div className="flex flex-col max-w-[1100px] flex-1 px-4 md:px-10">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-black text-slate-900 dark:text-white">Mon Compte</h1>
+            <h1 className="text-3xl font-black text-slate-900 dark:text-white">
+              Mon Compte
+            </h1>
             <p className="text-slate-500 mt-1">
               Gérez vos réservations et informations personnelles
             </p>
@@ -40,9 +57,7 @@ export default function Profile() {
             <ProfileSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
           </aside>
 
-          <div className="lg:col-span-3">
-            {renderTab()}
-          </div>
+          <div className="lg:col-span-3">{renderTab()}</div>
         </div>
       </div>
     </main>
