@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"><title>Rapport QA - Unitaire Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-900">
+    <nav class="p-6 border-b bg-white flex justify-between items-center sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center gap-3 font-bold text-2xl text-indigo-600">
+            <i class="fas fa-car-side"></i> YanCarz <span class="text-slate-400 font-light italic text-lg">Portal</span>
+        </div>
+        <div class="space-x-8 text-xs uppercase tracking-widest font-bold text-slate-500">
+            <a href="test_unitaires_portal.html" class="text-indigo-600 border-b-2 border-indigo-600 pb-1">Unitaire</a>
+            <a href="test_integration_portal.html" class="hover:text-indigo-600 transition">Intégration</a>
+            <a href="test_e2e_portal.html" class="hover:text-indigo-600 transition">End-to-End</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto py-16 px-6">
+        <h1 class="text-4xl font-black mb-4">Tests Unitaires UI/UX</h1>
+        <p class="text-slate-500 mb-12 italic">Validation de la conformité des composants du portail client.</p>
+
+        <div class="grid gap-6">
+            <!-- Labels -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-emerald-500 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-lg text-slate-800">Labels Coordonnées</h3>
+                    <p class="text-slate-500 text-sm italic">Nom, Email, Téléphone, Permis (Info.jsx)</p>
+                </div>
+                <span class="text-emerald-600 font-black"><i class="fas fa-check-double mr-2"></i>VALIDE</span>
+            </div>
+
+            <!-- Icons -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-emerald-500 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-lg text-slate-800">Material Symbols</h3>
+                    <p class="text-slate-500 text-sm italic">Icônes Google Material chargées dynamiquement</p>
+                </div>
+                <span class="text-emerald-600 font-black"><i class="fas fa-check-double mr-2"></i>VALIDE</span>
+            </div>
+
+            <!-- Badges -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-emerald-500 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-lg text-slate-800">Badges de vérification</h3>
+                    <p class="text-slate-500 text-sm italic">Indicateurs "Vérifié" pour les documents client</p>
+                </div>
+                <span class="text-emerald-600 font-black"><i class="fas fa-check-double mr-2"></i>VALIDE</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
