@@ -1,71 +1,72 @@
-
-// src/pages/Agencies.jsx
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchAgencies,
+  nextPage,
+  setCurrentPage,
+} from "../features/agencies/agenciesSlice";
 
-const agencies = [
-  {
-    name: "Yaan Express",
-    letter: "Y",
-    badgeClass: "bg-primary/10 text-primary",
-    rating: "4.9",
-    reviews: "324 avis",
-    desc: "Leader de la location premium au Maroc. Flotte neuve et service conciergerie dédié pour une expérience sans faille.",
-    cities: "Casablanca, Rabat, Marrakech, Tanger",
-    query: "YaanExpress",
-  },
-  {
-    name: "Budget Maroc",
-    letter: "B",
-    badgeClass: "bg-blue-100 text-blue-600",
+function getAgencyLetter(name) {
+  return name?.charAt(0)?.toUpperCase() || "A";
+}
+
+function getAgencyBadgeClass(index) {
+  const classes = [
+    "bg-primary/10 text-primary",
+    "bg-blue-100 text-blue-600",
+    "bg-red-100 text-red-600",
+    "bg-amber-100 text-amber-600",
+    "bg-purple-100 text-purple-600",
+    "bg-cyan-100 text-cyan-600",
+  ];
+
+  return classes[index % classes.length];
+}
+
+function normalizeAgency(agency, index) {
+  return {
+    id: agency.id,
+    name: agency.name || "Agence sans nom",
+    letter: getAgencyLetter(agency.name),
+    badgeClass: getAgencyBadgeClass(index),
     rating: "4.7",
-    reviews: "256 avis",
-    desc: "La solution économique sans compromis sur la qualité. Prix compétitifs et transparence totale sur tous les frais.",
-    cities: "Casablanca, Agadir, Fès, Oujda",
-    query: "BudgetMaroc",
-  },
-  {
-    name: "Hertz Morocco",
-    letter: "H",
-    badgeClass: "bg-red-100 text-red-600",
-    rating: "4.8",
-    reviews: "189 avis",
-    desc: "Standard international d'excellence. Programme de fidélité avantageux et assistance routière 24h/24.",
-    cities: "Casablanca, Marrakech, Tanger, Rabat",
-    query: "HertzMorocco",
-  },
-  {
-    name: "Roc-a-Car",
-    letter: "R",
-    badgeClass: "bg-amber-100 text-amber-600",
-    rating: "4.6",
-    reviews: "412 avis",
-    desc: "Spécialiste du sud marocain. Véhicules tout-terrain parfaitement entretenus pour l'aventure et les routes désertiques.",
-    cities: "Agadir, Marrakech, Laâyoune, Dakhla",
-    query: "RocACar",
-  },
-  {
-    name: "Atlas Rent",
-    letter: "A",
-    badgeClass: "bg-purple-100 text-purple-600",
-    rating: "4.5",
-    reviews: "178 avis",
-    desc: "Agence familiale avec service personnalisé. Conseils d'itinéraire et équipements bébé disponibles sur demande.",
-    cities: "Marrakech, Fès, Meknès, Ifrane",
-    query: "AtlasRent",
-  },
-  {
-    name: "City Drive",
-    letter: "C",
-    badgeClass: "bg-cyan-100 text-cyan-600",
-    rating: "4.7",
-    reviews: "203 avis",
-    desc: "Location courte durée et utilitaires professionnels. Livraison à domicile et reprise dans toute la ville.",
-    cities: "Casablanca, Rabat, Tanger, Tétouan",
-    query: "CityDrive",
-  },
-];
+    reviews: "Avis client",
+    email: agency.eMail || "email non disponible",
+    phone: agency.nbrPhone || "numéro non disponible",
+    address: agency.address?.trim() ? agency.address : "Maroc",
+    query: agency.name || "Agency",
+  };
+}
 
 export default function Agencies() {
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+  const dispatch = useDispatch();
+
+  const { agencies, loading, error, currentPage, itemsPerPage } = useSelector(
+    (state) => state.agencies
+  );
+
+  useEffect(() => {
+    dispatch(fetchAgencies());
+  }, [dispatch]);
+
+  const normalizedAgencies = agencies.map((agency, index) =>
+    normalizeAgency(agency, index)
+  );
+
+  const totalPages = Math.ceil(normalizedAgencies.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentAgencies = normalizedAgencies.slice(
+    startIndex,
+    startIndex + itemsPerPage
+  );
+
   return (
     <main className="flex-1">
       {/* Page Header */}
@@ -75,69 +76,147 @@ export default function Agencies() {
             Nos agences <span className="text-primary">partenaires</span>
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-slate-600 dark:text-slate-400">
-            Découvrez notre réseau d'agences de confiance à travers le Maroc. Des professionnels sélectionnés pour vous offrir le meilleur service de location.
+            Découvrez notre réseau d'agences de confiance à travers le Maroc.
+            Des professionnels sélectionnés pour vous offrir le meilleur service
+            de location.
           </p>
         </div>
       </section>
 
       {/* Agencies Grid */}
-      <section className="bg-white py-16 dark:bg-slate-900">
+      <section className="bg-white py-14 dark:bg-slate-900">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {agencies.map((a) => (
-              <article
-                key={a.name}
-                className="rounded-2xl border border-slate-100 bg-slate-50 p-6 transition-all hover:shadow-lg dark:border-slate-700 dark:bg-slate-800"
-              >
-                <div className="mb-4 flex items-center gap-4">
-                  <div className={`flex h-16 w-16 items-center justify-center rounded-xl ${a.badgeClass}`}>
-                    <span className="text-2xl font-black">{a.letter}</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{a.name}</h3>
-                    <div className="flex items-center gap-1 text-amber-400">
-                      <span className="material-symbols-outlined text-sm">star</span>
-                      <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{a.rating}</span>
-                      <span className="text-xs text-slate-500">({a.reviews})</span>
+          {loading && (
+            <div className="py-10 text-center text-slate-500 dark:text-slate-400">
+              Chargement des agences...
+            </div>
+          )}
+
+          {error && (
+            <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-center text-red-600 dark:border-red-800 dark:bg-red-950/30 dark:text-red-400">
+              {error}
+            </div>
+          )}
+
+          {!loading && !error && currentAgencies.length > 0 && (
+            <>
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {currentAgencies.map((a) => (
+                  <article
+                    key={a.id}
+                    className="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800"
+                  >
+                    <div className="mb-4 flex items-start gap-4">
+                      <div
+                        className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${a.badgeClass}`}
+                      >
+                        <span className="text-2xl font-black">{a.letter}</span>
+                      </div>
+
+                      <div className="min-w-0">
+                        <h3 className="truncate text-xl font-extrabold text-slate-900 dark:text-white">
+                          {a.name}
+                        </h3>
+
+                        <div className="mt-1 flex items-center gap-1">
+                          <span className="material-symbols-outlined text-[20px] text-amber-400">
+                            star
+                          </span>
+                          <span className="text-base font-bold text-slate-800 dark:text-slate-200">
+                            {a.rating}
+                          </span>
+                          <span className="text-sm text-slate-500">
+                            ({a.reviews})
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+
+                    <div className="mb-3 space-y-3">
+                      <div className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+                        <span className="material-symbols-outlined text-lg text-primary">
+                          mail
+                        </span>
+                        <span className="truncate font-medium">{a.email}</span>
+                      </div>
+
+                      <div className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+                        <span className="material-symbols-outlined text-lg text-primary">
+                          call
+                        </span>
+                        <span className="font-medium">{a.phone}</span>
+                      </div>
+                    </div>
+
+                    <div className="mb-5 flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+                      <span className="material-symbols-outlined text-xl text-primary">
+                        location_on
+                      </span>
+                      <span>{a.address}</span>
+                    </div>
+
+                    <Link
+                      to={`/search?agency=${encodeURIComponent(a.query)}`}
+                      className="block w-full rounded-2xl bg-primary py-3.5 text-center text-lg font-bold text-white transition-all hover:bg-primary/90"
+                    >
+                      Voir véhicules
+                    </Link>
+                  </article>
+                ))}
+              </div>
+
+              {totalPages > 1 && (
+                <div className="mt-10 flex flex-col items-center gap-4">
+                <div className="flex items-center gap-2">
+
+  <button
+    onClick={() => {
+      dispatch(prevPage());
+      scrollToTop();
+    }}
+    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100"
+  >
+    <span className="material-symbols-outlined">keyboard_arrow_left</span>
+  </button>
+
+  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+    <button
+      key={page}
+      onClick={() => {
+        dispatch(setCurrentPage(page));
+        scrollToTop();
+      }}
+      className={`h-10 min-w-10 rounded-xl px-3 font-bold ${
+        currentPage === page
+          ? "bg-primary text-white"
+          : "bg-slate-100 hover:bg-slate-200"
+      }`}
+    >
+      {page}
+    </button>
+  ))}
+
+  <button
+    onClick={() => {
+      dispatch(nextPage());
+      scrollToTop();
+    }}
+    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100"
+  >
+    <span className="material-symbols-outlined">keyboard_arrow_right</span>
+  </button>
+
+</div>
                 </div>
+              )}
+            </>
+          )}
 
-                <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">{a.desc}</p>
-
-                <div className="mb-4 flex items-center gap-2 text-sm text-slate-500">
-                  <span className="material-symbols-outlined text-lg text-primary">location_on</span>
-                  <span>{a.cities}</span>
-                </div>
-
-                <Link
-                  to={`/search?agency=${encodeURIComponent(a.query)}`}
-                  className="block w-full rounded-xl bg-primary py-3 text-center font-bold text-white transition-all hover:bg-primary/90"
-                >
-                  Voir véhicules
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="bg-background-light py-16 dark:bg-background-dark">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-primary p-8 text-center text-white lg:p-12">
-            <h2 className="mb-4 text-2xl font-bold lg:text-3xl">Vous êtes une agence de location ?</h2>
-            <p className="mx-auto mb-8 max-w-2xl text-white/90">
-              Rejoignez notre réseau de partenaires et augmentez votre visibilité auprès de milliers de clients potentiels.
-            </p>
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-bold text-primary transition-all hover:bg-slate-100"
-            >
-              <span className="material-symbols-outlined">business</span>
-              Devenir partenaire
-            </a>
-          </div>
+          {!loading && !error && normalizedAgencies.length === 0 && (
+            <div className="py-10 text-center text-slate-500 dark:text-slate-400">
+              Aucune agence trouvée.
+            </div>
+          )}
         </div>
       </section>
     </main>

@@ -81,7 +81,7 @@ export default function Home() {
 
           <div className="mx-auto max-w-5xl rounded-2xl border border-slate-100 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900 lg:p-8">
             <form
-              className="space-y-4 lg:grid lg:grid-cols-12 lg:items-end lg:gap-4 lg:space-y-0"
+              className="space-y-4 lg:grid lg:grid-cols-12 lg:gap-5 lg:space-y-0"
               onSubmit={(e) => {
                 e.preventDefault();
 
@@ -128,77 +128,78 @@ export default function Home() {
                 </select>
               </div>
 
-              {/* Pickup */}
-              <div className="lg:col-span-3">
-                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                  <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
-                    calendar_today
-                  </span>{" "}
-                  Date de départ
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="date"
-                    name="from"
-                    value={fromDate}
-                    onChange={(e) => setFromDate(e.target.value)}
-                    className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  />
-                  <select
-                    name="fromTime"
-                    value={fromTime}
-                    onChange={(e) => setFromTime(e.target.value)}
-                    className="w-24 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  >
-                    {[
-                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
-                      "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
-                    ].map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
+           {/* Pickup */}
+<div className="lg:col-span-3">
+  <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+    <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
+      calendar_today
+    </span>{" "}
+    Date de départ
+  </label>
 
-              {/* Return */}
-              <div className="lg:col-span-3 gap-3">
-                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                  <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
-                    event
-                  </span>{" "}
-                  Date de retour
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="date"
-                    name="to"
-                    value={toDate}
-                    min={minReturnDate}
-                    onChange={(e) => setToDate(e.target.value)}
-                    className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  />
-                  <select
-                    name="toTime"
-                    value={toTime}
-                    onChange={(e) => setToTime(e.target.value)}
-                    className="w-24 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  >
-                    {[
-                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
-                      "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
-                    ].map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
+  <div className="flex gap-2">
+    <input
+      type="date"
+      name="from"
+      value={fromDate}
+      onChange={(e) => setFromDate(e.target.value)}
+      className="min-w-0 w-[160px] rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+    />
+    <select
+      name="fromTime"
+      value={fromTime}
+      onChange={(e) => setFromTime(e.target.value)}
+      className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+    >
+      {[
+        "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
+        "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+      ].map((t) => (
+        <option key={t} value={t}>
+          {t}
+        </option>
+      ))}
+    </select>
+  </div>
+</div>
 
-              {/* Button */}
-              <div className="lg:col-span-3 lg:pl-3">
+{/* Return */}
+<div className="lg:col-span-3">
+  <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+    <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
+      event
+    </span>{" "}
+    Date de retour
+  </label>
+  <div className="flex gap-2">
+    <input
+      type="date"
+      name="to"
+      value={toDate}
+      min={minReturnDate}
+      onChange={(e) => setToDate(e.target.value)}
+      className="min-w-0 w-[160px] rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+    />
+    <select
+      name="toTime"
+      value={toTime}
+      onChange={(e) => setToTime(e.target.value)}
+      className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+    >
+      {[
+        "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
+        "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+      ].map((t) => (
+        <option key={t} value={t}>
+          {t}
+        </option>
+      ))}
+    </select>
+  </div>
+</div>
+
+             {/* Button */}
+              <div className="lg:col-span-3 flex items-end">
                 <button
                   type="submit"
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90"
@@ -207,6 +208,9 @@ export default function Home() {
                   <span>Rechercher</span>
                 </button>
               </div>
+
+             
+            
             </form>
           </div>
         </div>
