@@ -1,8 +1,10 @@
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { logout } from "../../features/auth/authSlice";
 
 export default function PersonalInfoTab() {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -13,7 +15,7 @@ export default function PersonalInfoTab() {
 
   return (
     <div className="space-y-6">
-      <h2 className="mb-4 text-xl font-bold">Mon profil</h2>
+      <h2 className="mb-4 text-xl font-bold">{t("profile.myProfile")}</h2>
 
       <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <form className="space-y-6">
@@ -26,16 +28,16 @@ export default function PersonalInfoTab() {
                 type="button"
                 className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
               >
-                Changer la photo
+                {t("profile.changePhoto")}
               </button>
-              <p className="mt-2 text-xs text-slate-500">JPG, PNG. Max 2 Mo.</p>
+              <p className="mt-2 text-xs text-slate-500">{t("profile.photoHint")}</p>
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                Prénom
+                {t("register.firstName")}
               </label>
               <input
                 type="text"
@@ -46,7 +48,7 @@ export default function PersonalInfoTab() {
 
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                Nom
+                {t("register.lastName")}
               </label>
               <input
                 type="text"
@@ -58,7 +60,7 @@ export default function PersonalInfoTab() {
 
           <div>
             <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Email
+              {t("login.email")}
             </label>
             <input
               type="email"
@@ -69,7 +71,7 @@ export default function PersonalInfoTab() {
 
           <div>
             <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Téléphone
+              {t("register.phone")}
             </label>
             <input
               type="tel"
@@ -78,28 +80,29 @@ export default function PersonalInfoTab() {
             />
           </div>
 
-                  <div className="flex gap-4 pt-4">
+          <div className="flex flex-wrap justify-end gap-4 pt-4">
             <button
               type="button"
-              className="px-6 py-3 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="rounded-xl border border-slate-200 px-6 py-3 text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              Annuler
-            </button>
-            <button
-              type="submit"
-              className="px-6 py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors"
-            >
-              Enregistrer
-            </button>
-                        <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap- rounded-xl border border-red-300 bg-white px-6 py-3 font-medium text-red-600 transition-colors ml-60 hover:bg-red-50 dark:border-red-800 dark:bg-transparent dark:text-red-400 dark:hover:bg-red-900/20"
-            >
-              <span className="material-symbols-outlined text-lg">logout</span>
-              Déconnexion
+              {t("common.cancel")}
             </button>
 
+            <button
+              type="submit"
+              className="rounded-xl bg-primary px-6 py-3 font-medium text-white transition-colors hover:bg-primary/90"
+            >
+              {t("common.save")}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-2 rounded-xl border border-red-300 bg-white px-6 py-3 font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-800 dark:bg-transparent dark:text-red-400 dark:hover:bg-red-900/20"
+            >
+              <span className="material-symbols-outlined text-lg">logout</span>
+              {t("profile.logout")}
+            </button>
           </div>
         </form>
       </div>

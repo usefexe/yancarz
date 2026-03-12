@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function addDays(dateString, days) {
   const date = new Date(dateString);
@@ -8,6 +9,8 @@ function addDays(dateString, days) {
 }
 
 export default function Home() {
+  const { t } = useTranslation();
+
   const [cities, setCities] = useState([]);
   const [loadingCities, setLoadingCities] = useState(true);
 
@@ -28,20 +31,16 @@ export default function Home() {
     async function fetchCities() {
       try {
         const res = await fetch("https://yancarz-be.azurewebsites.net/api/shared/City");
-        if (!res.ok) {
-          throw new Error("Failed to fetch cities");
-        }
+        if (!res.ok) throw new Error("Failed to fetch cities");
 
         const data = await res.json();
 
         if (Array.isArray(data) && data.length > 0) {
-          // ila array dyal strings
           if (typeof data[0] === "string") {
             setCities(data.map((city) => ({ id: city, name: city })));
             return;
           }
 
-          // ila array dyal objects
           if (typeof data[0] === "object") {
             const mappedCities = data
               .map((item, index) => ({
@@ -66,16 +65,46 @@ export default function Home() {
     fetchCities();
   }, []);
 
+  const features = [
+    {
+      icon: "payments",
+      title: t("home.features.bestPrices.title"),
+      desc: t("home.features.bestPrices.desc"),
+    },
+    {
+      icon: "security",
+      title: t("home.features.secureBooking.title"),
+      desc: t("home.features.secureBooking.desc"),
+    },
+    {
+      icon: "event_busy",
+      title: t("home.features.freeCancellation.title"),
+      desc: t("home.features.freeCancellation.desc"),
+    },
+    {
+      icon: "headset_mic",
+      title: t("home.features.support.title"),
+      desc: t("home.features.support.desc"),
+    },
+  ];
+
+  const destinations = [
+    { city: "Casablanca", price: "250", gradient: "/casablanca.jpg" },
+    { city: "Marrakech", price: "280", gradient: "/marakech.jpg" },
+    { city: "Agadir", price: "220", gradient: "/agadir.jpg" },
+  ];
+
   return (
     <main className="flex-1">
-      <section className="relative bg-gradient-to-br from-primary/10 via-background-light to-primary/5 dark:from-primary/5 dark:via-background-dark dark:to-primary/10 py-16 lg:py-24">
+      <section className="relative bg-gradient-to-br from-primary/10 via-background-light to-primary/5 py-16 lg:py-24 dark:from-primary/5 dark:via-background-dark dark:to-primary/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <h1 className="mb-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white lg:text-5xl">
-              Louez une voiture <span className="text-primary">en toute simplicité</span>
+              {t("home.title1")}{" "}
+              <span className="text-primary">{t("home.title2")}</span>
             </h1>
             <p className="text-lg text-slate-600 dark:text-slate-400">
-              Comparez les offres des meilleures agences au Maroc et réservez votre véhicule idéal en quelques clics.
+              {t("home.subtitle")}
             </p>
           </div>
 
@@ -86,7 +115,7 @@ export default function Home() {
                 e.preventDefault();
 
                 if (toDate < minReturnDate) {
-                  alert("La date de retour doit être au moins 3 jours après la date de départ.");
+                  alert(t("home.errors.minReturnDate"));
                   return;
                 }
 
@@ -101,13 +130,12 @@ export default function Home() {
                 window.location.href = `/search?${params.toString()}`;
               }}
             >
-              {/* City */}
               <div className="lg:col-span-3">
                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
                     location_on
                   </span>{" "}
-                  Ville
+                  {t("home.city")}
                 </label>
 
                 <select
@@ -117,7 +145,7 @@ export default function Home() {
                   className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
                   {loadingCities ? (
-                    <option>Chargement...</option>
+                    <option>{t("common.loading")}</option>
                   ) : (
                     cities.map((city) => (
                       <option key={city.id} value={city.name}>
@@ -128,90 +156,153 @@ export default function Home() {
                 </select>
               </div>
 
-           {/* Pickup */}
-<div className="lg:col-span-3">
-  <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-    <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
-      calendar_today
-    </span>{" "}
-    Date de départ
-  </label>
+              <div className="lg:col-span-3">
+                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
+                    calendar_today
+                  </span>{" "}
+                  {t("home.pickupDate")}
+                </label>
 
-  <div className="flex gap-2">
-    <input
-      type="date"
-      name="from"
-      value={fromDate}
-      onChange={(e) => setFromDate(e.target.value)}
-      className="min-w-0 w-[160px] rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-    />
-    <select
-      name="fromTime"
-      value={fromTime}
-      onChange={(e) => setFromTime(e.target.value)}
-      className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-    >
-      {[
-        "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
-        "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
-      ].map((t) => (
-        <option key={t} value={t}>
-          {t}
-        </option>
-      ))}
-    </select>
-  </div>
-</div>
+                <div className="flex gap-2">
+                  <input
+                    type="date"
+                    name="from"
+                    value={fromDate}
+                    onChange={(e) => setFromDate(e.target.value)}
+                    className="min-w-0 w-[160px] rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  />
+                  <select
+                    name="fromTime"
+                    value={fromTime}
+                    onChange={(e) => setFromTime(e.target.value)}
+                    className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  >
+                    {[
+                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
+                      "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+                    ].map((tme) => (
+                      <option key={tme} value={tme}>
+                        {tme}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
-{/* Return */}
-<div className="lg:col-span-3">
-  <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-    <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
-      event
-    </span>{" "}
-    Date de retour
-  </label>
-  <div className="flex gap-2">
-    <input
-      type="date"
-      name="to"
-      value={toDate}
-      min={minReturnDate}
-      onChange={(e) => setToDate(e.target.value)}
-      className="min-w-0 w-[160px] rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-    />
-    <select
-      name="toTime"
-      value={toTime}
-      onChange={(e) => setToTime(e.target.value)}
-      className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-    >
-      {[
-        "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
-        "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
-      ].map((t) => (
-        <option key={t} value={t}>
-          {t}
-        </option>
-      ))}
-    </select>
-  </div>
-</div>
+              <div className="lg:col-span-3">
+                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <span className="material-symbols-outlined align-text-bottom text-lg text-primary">
+                    event
+                  </span>{" "}
+                  {t("home.returnDate")}
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="date"
+                    name="to"
+                    value={toDate}
+                    min={minReturnDate}
+                    onChange={(e) => setToDate(e.target.value)}
+                    className="min-w-0 w-[160px] rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  />
+                  <select
+                    name="toTime"
+                    value={toTime}
+                    onChange={(e) => setToTime(e.target.value)}
+                    className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  >
+                    {[
+                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
+                      "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+                    ].map((tme) => (
+                      <option key={tme} value={tme}>
+                        {tme}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
-             {/* Button */}
               <div className="lg:col-span-3 flex items-end">
                 <button
                   type="submit"
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90"
                 >
                   <span className="material-symbols-outlined">search</span>
-                  <span>Rechercher</span>
+                  <span>{t("home.search")}</span>
                 </button>
               </div>
-
-             
-            
             </form>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 dark:bg-slate-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold text-slate-900 dark:text-white">
+              {t("home.whyTitle")}
+            </h2>
+            <p className="mx-auto max-w-2xl text-slate-600 dark:text-slate-400">
+              {t("home.whySubtitle")}
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {features.map((f) => (
+              <div
+                key={f.title}
+                className="rounded-2xl bg-slate-50 p-6 text-center transition-shadow hover:shadow-lg dark:bg-slate-800"
+              >
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10">
+                  <span className="material-symbols-outlined text-2xl text-primary">
+                    {f.icon}
+                  </span>
+                </div>
+                <h3 className="mb-2 font-bold text-slate-900 dark:text-white">
+                  {f.title}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  {f.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-background-light py-16 dark:bg-background-dark">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold text-slate-900 dark:text-white">
+              {t("home.destinationsTitle")}
+            </h2>
+            <p className="mx-auto max-w-2xl text-slate-600 dark:text-slate-400">
+              {t("home.destinationsSubtitle")}
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {destinations.map((c) => (
+              <Link
+                key={c.city}
+                to={`/search?city=${encodeURIComponent(c.city)}&from=2026-03-12&fromTime=09:00&to=2026-03-15&toTime=18:00`}
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl"
+              >
+                <div
+                  className="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{ backgroundImage: `url(${c.gradient})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute bottom-4 left-4 text-white">
+                  <h3 className="text-xl font-bold">{c.city}</h3>
+                  <p className="text-sm text-slate-200">
+                    {t("home.from")} {c.price} MAD/jour
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

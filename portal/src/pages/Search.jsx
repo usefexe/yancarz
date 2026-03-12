@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const CARS = [
   {
@@ -53,7 +54,7 @@ const CARS = [
     pricePerDay: 850,
     total: 2550,
     promo: null,
-    image: "/VW Tiguan R-Line.jpg", // ⚠️ إذا الاسم فيه spaces خاص يطابق
+    image: "/VW Tiguan R-Line.jpg",
     specs: [
       { icon: "group", label: "5" },
       { icon: "settings_input_component", label: "Auto.", highlight: true },
@@ -73,7 +74,7 @@ const CARS = [
     pricePerDay: 250,
     total: 750,
     promo: null,
-    image: "/Hyundai i10.jpg", // ⚠️ إذا الاسم فيه spaces خاص يطابق
+    image: "/Hyundai i10.jpg",
     specs: [
       { icon: "group", label: "4" },
       { icon: "settings", label: "Manu." },
@@ -82,6 +83,7 @@ const CARS = [
     ],
   },
 ];
+
 function formatDateRange(from, to) {
   if (!from || !to) return "Du — au —";
   const [yf, mf, df] = from.split("-");
@@ -90,6 +92,7 @@ function formatDateRange(from, to) {
 }
 
 export default function Search() {
+  const { t } = useTranslation();
   const [sp] = useSearchParams();
 
   const city = sp.get("city") || "Casablanca";
@@ -102,22 +105,23 @@ export default function Search() {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 gap-8 px-4 py-8 sm:px-6 lg:px-8">
-      {/* Sidebar Filters */}
       <aside className="hidden w-64 flex-shrink-0 lg:block">
         <div className="sticky top-24 space-y-8">
           <div>
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold">Filtres</h3>
+              <h3 className="text-lg font-bold">{t("search.filters")}</h3>
               <button className="text-xs font-semibold text-primary" type="button">
-                Réinitialiser
+                {t("search.reset")}
               </button>
             </div>
-            <p className="mt-1 text-sm text-slate-500">{CARS.length} véhicules disponibles</p>
+            <p className="mt-1 text-sm text-slate-500">
+              {CARS.length} {t("search.vehiclesAvailable")}
+            </p>
           </div>
 
           <div className="space-y-4">
             <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
-              Prix par jour (MAD)
+              {t("search.pricePerDay")} ({t("currency.mad")})
             </h4>
             <div className="px-2">
               <div className="relative h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800">
@@ -126,29 +130,37 @@ export default function Search() {
                 <div className="absolute left-3/4 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border-2 border-primary bg-white shadow-sm"></div>
               </div>
               <div className="mt-4 flex items-center justify-between text-xs font-medium">
-                <span>250 MAD</span>
-                <span>1500 MAD</span>
+                <span>250 {t("currency.mad")}</span>
+                <span>1500 {t("currency.mad")}</span>
               </div>
             </div>
           </div>
 
           <div className="space-y-6">
             <div className="space-y-3">
-              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Transmission</h4>
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {t("search.transmission")}
+              </h4>
               <div className="space-y-2">
                 <label className="group flex cursor-pointer items-center gap-3">
                   <input className="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" />
-                  <span className="text-sm transition-colors group-hover:text-primary">Automatique</span>
+                  <span className="text-sm transition-colors group-hover:text-primary">
+                    {t("search.automatic")}
+                  </span>
                 </label>
                 <label className="group flex cursor-pointer items-center gap-3">
                   <input defaultChecked className="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" />
-                  <span className="text-sm transition-colors group-hover:text-primary">Manuelle</span>
+                  <span className="text-sm transition-colors group-hover:text-primary">
+                    {t("search.manual")}
+                  </span>
                 </label>
               </div>
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Carburant</h4>
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {t("search.fuel")}
+              </h4>
               <div className="space-y-2">
                 <label className="flex cursor-pointer items-center gap-3">
                   <input defaultChecked className="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox" />
@@ -166,7 +178,9 @@ export default function Search() {
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Catégorie</h4>
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {t("search.category")}
+              </h4>
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" className="flex flex-col items-center justify-center rounded-lg border border-slate-200 p-2 transition-colors hover:border-primary dark:border-slate-800">
                   <span className="material-symbols-outlined text-xl">directions_car</span>
@@ -188,25 +202,26 @@ export default function Search() {
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Plus d'options</h4>
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {t("search.moreOptions")}
+              </h4>
               <label className="flex cursor-pointer items-center gap-3">
                 <div className="relative inline-flex cursor-pointer items-center">
                   <input defaultChecked className="peer sr-only" type="checkbox" />
                   <div className="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full peer-checked:after:border-white dark:bg-slate-700"></div>
                 </div>
-                <span className="text-sm">Annulation gratuite</span>
+                <span className="text-sm">{t("search.freeCancellation")}</span>
               </label>
             </div>
           </div>
         </div>
       </aside>
 
-      {/* Main Content */}
       <section className="flex-1">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-              {city} : {CARS.length} véhicules trouvés
+              {city} : {CARS.length} {t("search.vehiclesFound")}
             </h1>
             <p className="text-slate-500">
               {dateRangeLabel} ({fromTime} → {toTime})
@@ -214,16 +229,18 @@ export default function Search() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-slate-500">Trier par:</span>
+            <span className="text-sm font-medium text-slate-500">
+              {t("search.sortBy")}:
+            </span>
             <select
               defaultValue="relevance"
               className="cursor-pointer appearance-none rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold shadow-sm dark:border-slate-700 dark:bg-slate-800"
             >
-              <option value="relevance">Pertinence</option>
-              <option value="price-low">Prix : Bas à Haut</option>
-              <option value="price-high">Prix : Haut à Bas</option>
-              <option value="rating">Meilleure Note</option>
-              <option value="popularity">Populaire</option>
+              <option value="relevance">{t("search.relevance")}</option>
+              <option value="price-low">{t("search.priceLow")}</option>
+              <option value="price-high">{t("search.priceHigh")}</option>
+              <option value="rating">{t("search.bestRating")}</option>
+              <option value="popularity">{t("search.popular")}</option>
             </select>
           </div>
         </div>
@@ -234,18 +251,18 @@ export default function Search() {
               key={car.id}
               className="group flex flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
             >
-             <div className="relative h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
-  <img
-    src={car.image}
-    alt={car.name}
-    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-    loading="lazy"
-  />
-  {car.promo?.label ? (
-    <div className="absolute left-3 top-3 rounded-md bg-primary px-2 py-1 text-[10px] font-bold text-white shadow-sm">
-      {car.promo.label}
-    </div>
-  ) : null}
+              <div className="relative h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                <img
+                  src={car.image}
+                  alt={car.name}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                {car.promo?.label ? (
+                  <div className="absolute left-3 top-3 rounded-md bg-primary px-2 py-1 text-[10px] font-bold text-white shadow-sm">
+                    {car.promo.label}
+                  </div>
+                ) : null}
                 <button
                   type="button"
                   className="absolute right-3 top-3 cursor-pointer rounded-full bg-white/90 p-1.5 text-slate-400 shadow-sm hover:text-primary dark:bg-slate-800/90"
@@ -263,16 +280,22 @@ export default function Search() {
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-primary">{car.category}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
+                        {car.category}
+                      </span>
                       <span className="h-1 w-1 rounded-full bg-slate-300" />
-                      <span className="text-[10px] font-bold text-slate-400">{car.fuel}</span>
+                      <span className="text-[10px] font-bold text-slate-400">
+                        {car.fuel}
+                      </span>
                     </div>
                     <h3 className="mt-1 text-lg font-bold">{car.name}</h3>
                   </div>
 
                   <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1 dark:bg-slate-800">
                     <img alt="Agency Logo" className="h-4 w-4 rounded-sm" src={car.agencyLogo} />
-                    <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400">{car.agency}</span>
+                    <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                      {car.agency}
+                    </span>
                   </div>
                 </div>
 
@@ -280,7 +303,9 @@ export default function Search() {
                   {car.specs.map((s, idx) => (
                     <div key={`${car.id}-${idx}`} className={`flex items-center gap-1.5 ${s.highlight ? "text-primary" : ""}`}>
                       <span className="material-symbols-outlined text-lg">{s.icon}</span>
-                      <span className={s.highlight ? "text-[10px] font-bold" : "text-xs"}>{s.label}</span>
+                      <span className={s.highlight ? "text-[10px] font-bold" : "text-xs"}>
+                        {s.label}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -289,48 +314,34 @@ export default function Search() {
                   <div className="flex items-end justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                     <div>
                       {car.promo?.oldPrice ? (
-                        <p className="text-[10px] font-medium text-slate-400 line-through">{car.promo.oldPrice} MAD</p>
+                        <p className="text-[10px] font-medium text-slate-400 line-through">
+                          {car.promo.oldPrice} {t("currency.mad")}
+                        </p>
                       ) : (
-                        <p className="text-[10px] font-medium text-slate-400">À partir de</p>
+                        <p className="text-[10px] font-medium text-slate-400">
+                          {t("search.from")}
+                        </p>
                       )}
                       <p className="text-xl font-bold text-primary">
-                        {car.pricePerDay} MAD
-                        <span className="text-xs font-normal text-slate-400">/jour</span>
+                        {car.pricePerDay} {t("currency.mad")}
+                        <span className="text-xs font-normal text-slate-400">/{t("currency.Day")}</span>
                       </p>
-                      <p className="text-[11px] font-semibold text-slate-500">Total : {car.total} MAD</p>
+                      <p className="text-[11px] font-semibold text-slate-500">
+                        {t("search.total")} : {car.total} {t("currency.mad")}
+                      </p>
                     </div>
 
-                    
                     <Link
                       to={`/details/${car.id}?city=${encodeURIComponent(city)}&from=${from}&fromTime=${fromTime}&to=${to}&toTime=${toTime}`}
                       className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-primary/90"
                     >
-                      Voir détails
+                      {t("search.viewDetails")}
                     </Link>
                   </div>
                 </div>
               </div>
             </article>
           ))}
-        </div>
-
-        <div className="mt-12 flex items-center justify-center gap-2">
-          <button type="button" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white transition-all hover:border-primary dark:border-slate-700 dark:bg-slate-800">
-            <span className="material-symbols-outlined">chevron_left</span>
-          </button>
-          <button type="button" className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary font-bold text-white">
-            1
-          </button>
-          <button type="button" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white transition-all hover:border-primary dark:border-slate-700 dark:bg-slate-800">
-            2
-          </button>
-          <button type="button" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white transition-all hover:border-primary dark:border-slate-700 dark:bg-slate-800">
-            3
-          </button>
-          <span className="px-2">...</span>
-          <button type="button" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white transition-all hover:border-primary dark:border-slate-700 dark:bg-slate-800">
-            <span className="material-symbols-outlined">chevron_right</span>
-          </button>
         </div>
       </section>
     </main>

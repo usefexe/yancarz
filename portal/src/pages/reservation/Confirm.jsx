@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { getCarById } from "../../data/cars";
 
 function makeRef() {
@@ -8,6 +9,7 @@ function makeRef() {
 }
 
 export default function Confirm() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const [sp] = useSearchParams();
@@ -28,72 +30,95 @@ export default function Confirm() {
     navigate(`/reservation/success?ref=${bookingRef}`);
   }
 
+  const nextSteps = [
+    {
+      n: 1,
+      title: t("confirm.steps.goAgency"),
+      desc: t("confirm.steps.goAgencyDesc"),
+    },
+    {
+      n: 2,
+      title: t("confirm.steps.presentDocs"),
+      desc: t("confirm.steps.presentDocsDesc"),
+    },
+    {
+      n: 3,
+      title: t("confirm.steps.giveCode"),
+      desc: `${t("confirm.steps.giveCodeDesc")} ${bookingRef} (${t("confirm.required")})`,
+    },
+    {
+      n: 4,
+      title: t("confirm.steps.payDeposit"),
+      desc: t("confirm.steps.payDepositDesc"),
+    },
+  ];
+
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 md:px-10 py-10">
-      {/* Progress */}
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-10">
       <div className="mb-10">
-        <div className="flex items-center justify-between mb-4">
+        <div className="mb-4 flex items-center justify-between">
           <div className="flex flex-col">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">
-              Étape 3 sur 3
+              {t("confirm.stepLabel")}
             </span>
-            <h2 className="text-xl font-bold">Confirmation</h2>
+            <h2 className="text-xl font-bold">{t("confirm.title")}</h2>
           </div>
-          <span className="text-sm font-bold bg-primary/10 text-primary px-3 py-1 rounded-full">
-            100% terminé
+          <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-bold text-primary">
+            {t("confirm.done")}
           </span>
         </div>
-        <div className="h-3 w-full bg-primary/10 rounded-full overflow-hidden">
-          <div className="h-full bg-primary w-full rounded-full relative">
-            <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+        <div className="h-3 w-full overflow-hidden rounded-full bg-primary/10">
+          <div className="relative h-full w-full rounded-full bg-primary">
+            <div className="absolute inset-0 animate-pulse bg-white/20"></div>
           </div>
         </div>
-        <div className="flex justify-between mt-4">
+        <div className="mt-4 flex justify-between">
           <div className="flex items-center gap-2 text-primary">
             <span className="material-symbols-outlined text-sm">check_circle</span>
-            <span className="text-xs font-bold uppercase">Client</span>
+            <span className="text-xs font-bold uppercase">{t("booking.client")}</span>
           </div>
           <div className="flex items-center gap-2 text-primary">
             <span className="material-symbols-outlined text-sm">check_circle</span>
-            <span className="text-xs font-bold uppercase">Récapitulatif</span>
+            <span className="text-xs font-bold uppercase">{t("booking.summary")}</span>
           </div>
           <div className="flex items-center gap-2 text-primary">
             <span className="material-symbols-outlined text-sm">check_circle</span>
-            <span className="text-xs font-bold uppercase">Confirmation</span>
+            <span className="text-xs font-bold uppercase">{t("booking.confirmation")}</span>
           </div>
         </div>
       </div>
 
-      {/* Booking ref */}
-      <div className="bg-primary/10 rounded-2xl p-6 mb-8 border border-primary/20">
-        <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">Code à présenter à l'agence</p>
-        <p className="text-4xl font-black text-primary tracking-wider">{bookingRef}</p>
-        <p className="text-xs text-slate-500 mt-2">
-          Gardez ce code. Vous le donnerez à l’agent pour récupérer le véhicule.
+      <div className="mb-8 rounded-2xl border border-primary/20 bg-primary/10 p-6">
+        <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">
+          {t("confirm.codeToShow")}
         </p>
+        <p className="text-4xl font-black tracking-wider text-primary">{bookingRef}</p>
+        <p className="mt-2 text-xs text-slate-500">{t("confirm.keepCode")}</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left */}
-        <div className="lg:col-span-2 flex flex-col gap-6">
-          {/* Car */}
-          <div className="rounded-xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col md:flex-row gap-6">
-            <div className="w-full md:w-64 h-44 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="flex flex-col gap-6 lg:col-span-2">
+          <div className="flex flex-col gap-6 rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:flex-row">
+            <div className="h-44 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 md:w-64">
               {car?.img ? (
                 <img src={car.img} alt={car.name} className="h-full w-full object-cover" />
               ) : (
-                <div className="h-full w-full flex items-center justify-center text-slate-400">
+                <div className="flex h-full w-full items-center justify-center text-slate-400">
                   <span className="material-symbols-outlined text-6xl">directions_car</span>
                 </div>
               )}
             </div>
             <div className="flex-1">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">Véhicule</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                {t("confirm.vehicle")}
+              </p>
               <h3 className="text-2xl font-black">{car?.name}</h3>
-              <p className="text-sm text-slate-500 mt-1">Agence: {car?.agency} — Casablanca</p>
+              <p className="mt-1 text-sm text-slate-500">
+                {t("confirm.agency")}: {car?.agency} — Casablanca
+              </p>
 
               <div className="mt-4 flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-400">
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-slate-800 px-3 py-1">
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-3 py-1 dark:bg-slate-800">
                   <span className="material-symbols-outlined text-sm">calendar_today</span>
                   {sp.get("from")} {sp.get("fromTime")} → {sp.get("to")} {sp.get("toTime")}
                 </span>
@@ -101,23 +126,17 @@ export default function Confirm() {
             </div>
           </div>
 
-          {/* Next steps */}
-          <div className="rounded-xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-100 dark:border-slate-800">
-            <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
+          <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="mb-6 flex items-center gap-2 text-lg font-bold">
               <span className="material-symbols-outlined text-primary">checklist</span>
-              Prochaines étapes
+              {t("confirm.nextSteps")}
             </h3>
 
             <div className="space-y-4">
-              {[
-                { n: 1, title: "Allez à l'agence", desc: "Aéroport Mohammed V, Casablanca (CMN)" },
-                { n: 2, title: "Présentez vos documents", desc: "Permis + CIN + email de réservation" },
-                { n: 3, title: "Donnez le code", desc: `Code: ${bookingRef} (obligatoire)` },
-                { n: 4, title: "Versez la caution", desc: "5,000 MAD (remboursable)" },
-              ].map((s) => (
+              {nextSteps.map((s) => (
                 <div key={s.n} className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-primary font-black text-sm">{s.n}</span>
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                    <span className="text-sm font-black text-primary">{s.n}</span>
                   </div>
                   <div>
                     <p className="font-bold">{s.title}</p>
@@ -128,8 +147,7 @@ export default function Confirm() {
             </div>
           </div>
 
-          {/* Accept */}
-          <div className="flex items-start gap-3 p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800">
+          <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <input
               id="accept"
               className="mt-1 rounded border-slate-300 text-primary focus:ring-primary"
@@ -138,54 +156,56 @@ export default function Confirm() {
               onChange={(e) => setAccept(e.target.checked)}
             />
             <label htmlFor="accept" className="text-sm text-slate-600 dark:text-slate-400">
-              J'accepte les conditions générales de vente.
+              {t("confirm.acceptTerms")}
             </label>
           </div>
 
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row">
             <Link
               to={`/reservation/summary/${id}?${qs}`}
-              className="flex-1 px-6 py-4 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-xl font-medium text-center hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="flex-1 rounded-xl border border-slate-200 px-6 py-4 text-center font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              Retour
+              {t("common.back")}
             </Link>
 
             <button
               onClick={confirm}
-              className={`flex-1 px-6 py-4 bg-primary text-white rounded-xl font-bold text-center hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20 ${
-                accept ? "" : "opacity-50 pointer-events-none"
+              className={`flex-1 rounded-xl bg-primary px-6 py-4 text-center font-bold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90 ${
+                accept ? "" : "pointer-events-none opacity-50"
               }`}
             >
-              Confirmer la réservation
+              {t("confirm.confirmBooking")}
             </button>
           </div>
         </div>
 
-        {/* Right */}
         <div className="lg:col-span-1">
-          <div className="sticky top-24 rounded-xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-100 dark:border-slate-800">
-            <h3 className="text-lg font-bold mb-4">Résumé des coûts</h3>
+          <div className="sticky top-24 rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="mb-4 text-lg font-bold">{t("summary.costsTitle")}</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-500">Durée (x{days})</span>
-                <span className="font-semibold">{price} MAD</span>
+                <span className="text-slate-500">
+                  {t("confirm.duration")} (x{days})
+                </span>
+                <span className="font-semibold">{price}{t("currency.mad")}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">TVA 20%</span>
-                <span className="font-semibold">{tva} MAD</span>
+                <span className="text-slate-500">{t("summary.vat")}</span>
+                <span className="font-semibold">{tva}{t("currency.mad")}</span>
               </div>
               <hr className="border-slate-100 dark:border-slate-800" />
-              <div className="flex justify-between items-end">
-                <span className="text-slate-500 font-bold">Total</span>
-                <span className="text-2xl font-black text-primary">{total} MAD</span>
+              <div className="flex items-end justify-between">
+                <span className="font-bold text-slate-500">{t("search.total")}</span>
+                <span className="text-2xl font-black text-primary">{total} {t("currency.mad")}</span>
               </div>
             </div>
 
-            <div className="mt-6 p-4 bg-primary/5 border border-primary/10 rounded-xl">
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Important</p>
-              <p className="text-sm mt-2 text-slate-600 dark:text-slate-400">
-                À l’agence, : <b>Permis</b> + <b>CIN</b> + <b>Code</b>.
+            <div className="mt-6 rounded-xl border border-primary/10 bg-primary/5 p-4">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                {t("common.important")}
+              </p>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                {t("confirm.importantNote")}
               </p>
             </div>
           </div>

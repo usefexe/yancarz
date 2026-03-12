@@ -1,12 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function Register() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    // Demo mode
     localStorage.setItem(
       "user",
       JSON.stringify({
@@ -15,7 +16,7 @@ export default function Register() {
       })
     );
 
-    navigate("/profile");
+    navigate("/profile?tab=profile");
   }
 
   return (
@@ -27,7 +28,6 @@ export default function Register() {
 
       <div className="relative w-full max-w-2xl">
         <div className="rounded-[28px] border border-slate-200/70 bg-white/95 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 sm:p-10">
-          {/* Header */}
           <div className="mb-8 text-center">
             <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
               <span className="material-symbols-outlined text-4xl text-primary">
@@ -36,23 +36,18 @@ export default function Register() {
             </div>
 
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Créer un compte
+              {t("register.title")}
             </h1>
             <p className="mt-3 text-lg leading-relaxed text-slate-500 dark:text-slate-400">
-              Rejoignez{" "}
-              <span className="font-semibold text-slate-700 dark:text-slate-200">
-                YaanCarz
-              </span>{" "}
-              et gérez vos réservations facilement
+              {t("register.subtitle")}
             </p>
           </div>
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid gap-5 md:grid-cols-2">
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  Prénom
+                  {t("register.firstName")}
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -69,7 +64,7 @@ export default function Register() {
 
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  Nom
+                  {t("register.lastName")}
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -87,7 +82,7 @@ export default function Register() {
 
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                Adresse email
+                {t("register.email")}
               </label>
               <div className="relative">
                 <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -104,7 +99,7 @@ export default function Register() {
 
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                Téléphone
+                {t("register.phone")}
               </label>
               <div className="relative">
                 <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -122,7 +117,7 @@ export default function Register() {
             <div className="grid gap-5 md:grid-cols-2">
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  Mot de passe
+                  {t("register.password")}
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -139,7 +134,7 @@ export default function Register() {
 
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  Confirmer le mot de passe
+                  {t("register.confirmPassword")}
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -163,18 +158,12 @@ export default function Register() {
               />
               <span className="text-sm leading-6 text-slate-600 dark:text-slate-400">
                 J&apos;accepte les{" "}
-                <button
-                  type="button"
-                  className="font-medium text-primary hover:underline"
-                >
-                  conditions générales
+                <button type="button" className="font-medium text-primary hover:underline">
+                  {t("register.terms")}
                 </button>{" "}
                 et la{" "}
-                <button
-                  type="button"
-                  className="font-medium text-primary hover:underline"
-                >
-                  politique de confidentialité
+                <button type="button" className="font-medium text-primary hover:underline">
+                  {t("register.privacy")}
                 </button>
                 .
               </span>
@@ -184,23 +173,21 @@ export default function Register() {
               type="submit"
               className="h-14 w-full rounded-full bg-primary text-lg font-bold text-white shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary/90 active:translate-y-0"
             >
-              Créer mon compte
+              {t("register.submit")}
             </button>
           </form>
 
-          {/* Divider */}
           <div className="relative my-7">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-slate-200 dark:border-slate-700" />
             </div>
             <div className="relative flex justify-center">
               <span className="bg-white px-4 text-sm text-slate-500 dark:bg-slate-900 dark:text-slate-400">
-                Ou continuer avec
+                {t("register.orContinue")}
               </span>
             </div>
           </div>
 
-          {/* Social */}
           <div className="space-y-3">
             <button
               type="button"
@@ -211,7 +198,7 @@ export default function Register() {
                 alt="Google"
                 className="h-5 w-5"
               />
-              Continuer avec Google
+              {t("login.google")}
             </button>
 
             <button
@@ -221,19 +208,18 @@ export default function Register() {
               <span className="material-symbols-outlined text-blue-600">
                 facebook
               </span>
-              Continuer avec Facebook
+              {t("login.facebook")}
             </button>
           </div>
 
-          {/* Footer */}
           <div className="mt-8 text-center">
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              Vous avez déjà un compte ?{" "}
+              {t("register.hasAccount")}{" "}
               <Link
                 to="/login"
                 className="font-semibold text-primary hover:underline"
               >
-                Se connecter
+                {t("register.login")}
               </Link>
             </p>
           </div>
@@ -244,8 +230,7 @@ export default function Register() {
             <span className="material-symbols-outlined mr-1 align-middle text-base text-primary">
               info
             </span>
-            Mode démo : cliquez sur{" "}
-            <span className="font-semibold text-primary">Créer mon compte</span>
+            {t("register.demo")}
           </p>
         </div>
       </div>

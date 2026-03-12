@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import {
   fetchAgencies,
   nextPage,
@@ -24,40 +25,42 @@ function getAgencyBadgeClass(index) {
   return classes[index % classes.length];
 }
 
-function normalizeAgency(agency, index) {
+function normalizeAgency(agency, index, t) {
   return {
     id: agency.id,
-    name: agency.name || "Agence sans nom",
+    name: agency.name || t("agencies.unnamed", "Agence sans nom"),
     letter: getAgencyLetter(agency.name),
     badgeClass: getAgencyBadgeClass(index),
     rating: "4.7",
-    reviews: "Avis client",
-    email: agency.eMail || "email non disponible",
-    phone: agency.nbrPhone || "numéro non disponible",
-    address: agency.address?.trim() ? agency.address : "Maroc",
+    reviews: t("agencies.reviews", "Avis client"),
+    address: agency.address?.trim()
+      ? agency.address
+      : t("agencies.defaultAddress", "Maroc"),
     query: agency.name || "Agency",
   };
 }
 
 export default function Agencies() {
+  const dispatch = useDispatch();
+  const { t } = useTranslation();
+
+  const { agencies, loading, error, currentPage, itemsPerPage } = useSelector(
+    (state) => state.agencies
+  );
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: "smooth",
     });
   };
-  const dispatch = useDispatch();
-
-  const { agencies, loading, error, currentPage, itemsPerPage } = useSelector(
-    (state) => state.agencies
-  );
 
   useEffect(() => {
     dispatch(fetchAgencies());
   }, [dispatch]);
 
   const normalizedAgencies = agencies.map((agency, index) =>
-    normalizeAgency(agency, index)
+    normalizeAgency(agency, index, t)
   );
 
   const totalPages = Math.ceil(normalizedAgencies.length / itemsPerPage);
@@ -69,26 +72,24 @@ export default function Agencies() {
 
   return (
     <main className="flex-1">
-      {/* Page Header */}
       <section className="bg-gradient-to-br from-primary/10 via-background-light to-primary/5 py-12 dark:from-primary/5 dark:via-background-dark dark:to-primary/10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="mb-4 text-3xl font-black tracking-tight text-slate-900 dark:text-white lg:text-4xl">
-            Nos agences <span className="text-primary">partenaires</span>
+            {t("agencies.title1")}{" "}
+            <span className="text-primary">{t("agencies.title2")}</span>
           </h1>
+
           <p className="mx-auto max-w-2xl text-lg text-slate-600 dark:text-slate-400">
-            Découvrez notre réseau d'agences de confiance à travers le Maroc.
-            Des professionnels sélectionnés pour vous offrir le meilleur service
-            de location.
+            {t("agencies.subtitle")}
           </p>
         </div>
       </section>
 
-      {/* Agencies Grid */}
       <section className="bg-white py-14 dark:bg-slate-900">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {loading && (
             <div className="py-10 text-center text-slate-500 dark:text-slate-400">
-              Chargement des agences...
+              {t("agencies.loading")}
             </div>
           )}
 
@@ -132,81 +133,77 @@ export default function Agencies() {
                       </div>
                     </div>
 
-                    <div className="mb-3 space-y-3">
-                      <div className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
-                        <span className="material-symbols-outlined text-lg text-primary">
-                          mail
-                        </span>
-                        <span className="truncate font-medium">{a.email}</span>
-                      </div>
-
-                      <div className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
-                        <span className="material-symbols-outlined text-lg text-primary">
-                          call
-                        </span>
-                        <span className="font-medium">{a.phone}</span>
-                      </div>
-                    </div>
-
-                    <div className="mb-5 flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+                    <div className="mb-6 flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
                       <span className="material-symbols-outlined text-xl text-primary">
                         location_on
                       </span>
                       <span>{a.address}</span>
                     </div>
 
-                    <Link
-                      to={`/search?agency=${encodeURIComponent(a.query)}`}
-                      className="block w-full rounded-2xl bg-primary py-3.5 text-center text-lg font-bold text-white transition-all hover:bg-primary/90"
-                    >
-                      Voir véhicules
-                    </Link>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Link
+                        to={`/agences/${a.id}`}
+                        className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-bold text-slate-700 transition-all hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-primary dark:hover:text-primary"
+                      >
+                        {t("agencies.details", "Agence details")}
+                      </Link>
+
+                      <Link
+                        to={`/search?agency=${encodeURIComponent(a.query)}`}
+                        className="rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-white transition-all hover:bg-primary/90"
+                      >
+                        {t("agencies.viewVehicles")}
+                      </Link>
+                    </div>
                   </article>
                 ))}
               </div>
 
               {totalPages > 1 && (
                 <div className="mt-10 flex flex-col items-center gap-4">
-                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => {
+                        scrollToTop();
+                      }}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+                    >
+                      <span className="material-symbols-outlined">
+                        keyboard_arrow_left
+                      </span>
+                    </button>
 
-  <button
-    onClick={() => {
-      dispatch(prevPage());
-      scrollToTop();
-    }}
-    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100"
-  >
-    <span className="material-symbols-outlined">keyboard_arrow_left</span>
-  </button>
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                      (page) => (
+                        <button
+                          key={page}
+                          onClick={() => {
+                            dispatch(setCurrentPage(page));
+                            scrollToTop();
+                          }}
+                          className={`h-10 min-w-10 rounded-xl px-3 font-bold ${
+                            currentPage === page
+                              ? "bg-primary text-white"
+                              : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      )
+                    )}
 
-  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-    <button
-      key={page}
-      onClick={() => {
-        dispatch(setCurrentPage(page));
-        scrollToTop();
-      }}
-      className={`h-10 min-w-10 rounded-xl px-3 font-bold ${
-        currentPage === page
-          ? "bg-primary text-white"
-          : "bg-slate-100 hover:bg-slate-200"
-      }`}
-    >
-      {page}
-    </button>
-  ))}
-
-  <button
-    onClick={() => {
-      dispatch(nextPage());
-      scrollToTop();
-    }}
-    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100"
-  >
-    <span className="material-symbols-outlined">keyboard_arrow_right</span>
-  </button>
-
-</div>
+                    <button
+                      onClick={() => {
+                        dispatch(nextPage());
+                        scrollToTop();
+                      }}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+                    >
+                      <span className="material-symbols-outlined">
+                        keyboard_arrow_right
+                      </span>
+                    </button>
+                  </div>
                 </div>
               )}
             </>
@@ -214,7 +211,7 @@ export default function Agencies() {
 
           {!loading && !error && normalizedAgencies.length === 0 && (
             <div className="py-10 text-center text-slate-500 dark:text-slate-400">
-              Aucune agence trouvée.
+              {t("agencies.empty")}
             </div>
           )}
         </div>

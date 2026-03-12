@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { getCarById } from "../../data/cars";
 import TermsModal from "../../components/TermsModal";
 
 export default function Summary() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const [sp] = useSearchParams();
@@ -23,20 +25,26 @@ export default function Summary() {
     navigate(`/reservation/confirm/${id}?${qs}`);
   }
 
+  const conditions = [
+    t("summary.conditions.deposit"),
+    t("summary.conditions.driverAge"),
+    t("summary.conditions.documents"),
+    t("summary.conditions.freeCancellation"),
+  ];
+
   return (
     <>
       <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-10">
-        {/* Progress */}
         <div className="mb-8">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                Étape 2 sur 3
+                {t("summary.stepLabel")}
               </span>
-              <h2 className="text-xl font-bold">Récapitulatif</h2>
+              <h2 className="text-xl font-bold">{t("booking.summary")}</h2>
             </div>
             <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-bold text-primary">
-              66% terminé
+              {t("summary.done")}
             </span>
           </div>
 
@@ -49,49 +57,43 @@ export default function Summary() {
           <div className="mt-4 flex justify-between">
             <div className="flex items-center gap-2 text-primary">
               <span className="material-symbols-outlined text-sm">check_circle</span>
-              <span className="text-xs font-bold uppercase">Client</span>
+              <span className="text-xs font-bold uppercase">{t("booking.client")}</span>
             </div>
             <div className="flex items-center gap-2 text-primary">
               <span className="material-symbols-outlined text-sm">fact_check</span>
-              <span className="text-xs font-bold uppercase">Récapitulatif</span>
+              <span className="text-xs font-bold uppercase">{t("booking.summary")}</span>
             </div>
             <div className="flex items-center gap-2 text-slate-400">
               <span className="material-symbols-outlined text-sm">verified</span>
-              <span className="text-xs font-bold uppercase">Confirmation</span>
+              <span className="text-xs font-bold uppercase">{t("booking.confirmation")}</span>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {/* Left */}
           <div className="flex flex-col gap-6 lg:col-span-2">
-            {/* Car */}
             <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <h3 className="mb-4 flex items-center gap-2 text-lg font-bold">
                 <span className="material-symbols-outlined text-primary">directions_car</span>
-                Véhicule sélectionné
+                {t("summary.selectedVehicle")}
               </h3>
 
               <div className="flex flex-col gap-6 md:flex-row">
                 <div className="h-40 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 md:w-64">
                   {car?.img ? (
-                    <img
-                      src={car.img}
-                      alt={car.name}
-                      className="h-full w-full object-cover"
-                    />
+                    <img src={car.img} alt={car.name} className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-slate-400">
-                      <span className="material-symbols-outlined text-6xl">
-                        directions_car
-                      </span>
+                      <span className="material-symbols-outlined text-6xl">directions_car</span>
                     </div>
                   )}
                 </div>
 
                 <div className="flex-1">
                   <p className="text-2xl font-black">{car?.name}</p>
-                  <p className="mt-1 text-sm text-slate-500">Agence: {car?.agency}</p>
+                  <p className="mt-1 text-sm text-slate-500">
+                    {t("confirm.agency")}: {car?.agency}
+                  </p>
 
                   <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-400">
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-3 py-1 dark:bg-slate-800">
@@ -100,12 +102,10 @@ export default function Summary() {
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-3 py-1 dark:bg-slate-800">
                       <span className="material-symbols-outlined text-sm">person</span>
-                      {car?.seats} places
+                      {car?.seats} {t("common.seats")}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-3 py-1 dark:bg-slate-800">
-                      <span className="material-symbols-outlined text-sm">
-                        local_gas_station
-                      </span>
+                      <span className="material-symbols-outlined text-sm">local_gas_station</span>
                       {car?.fuel}
                     </span>
                   </div>
@@ -113,58 +113,50 @@ export default function Summary() {
               </div>
             </div>
 
-            {/* Driver */}
             <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <h3 className="mb-4 flex items-center gap-2 text-lg font-bold">
                 <span className="material-symbols-outlined text-primary">person</span>
-                Informations du conducteur
+                {t("summary.driverInfo")}
               </h3>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
-                  <p className="text-xs uppercase text-slate-500">Nom complet</p>
+                  <p className="text-xs uppercase text-slate-500">{t("info.fullName")}</p>
                   <p className="font-medium">{sp.get("fullName")}</p>
                 </div>
                 <div>
-                  <p className="text-xs uppercase text-slate-500">Téléphone</p>
+                  <p className="text-xs uppercase text-slate-500">{t("info.phone")}</p>
                   <p className="font-medium">{sp.get("phone")}</p>
                 </div>
                 <div>
-                  <p className="text-xs uppercase text-slate-500">Email</p>
+                  <p className="text-xs uppercase text-slate-500">{t("login.email")}</p>
                   <p className="font-medium">{sp.get("email")}</p>
                 </div>
                 <div>
-                  <p className="text-xs uppercase text-slate-500">Permis</p>
+                  <p className="text-xs uppercase text-slate-500">{t("info.license")}</p>
                   <p className="font-medium">{sp.get("license")}</p>
                 </div>
               </div>
             </div>
 
-            {/* Terms block */}
             <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <h3 className="mb-4 flex items-center gap-2 text-lg font-bold">
                 <span className="material-symbols-outlined text-primary">gavel</span>
-                Conditions de location
+                {t("summary.rentalConditions")}
               </h3>
 
               <div className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                {[
-                  "Caution de 5,000 MAD requise à la prise en charge (remboursée sous 48h)",
-                  "Le conducteur doit avoir au moins 23 ans et 2 ans de permis",
-                  "Présentation du permis de conduire et de la CIN obligatoire",
-                  "Annulation gratuite jusqu'à 24h avant le départ",
-                ].map((t) => (
-                  <div key={t} className="flex items-start gap-2">
+                {conditions.map((item) => (
+                  <div key={item} className="flex items-start gap-2">
                     <span className="material-symbols-outlined mt-0.5 text-sm text-primary">
                       check_circle
                     </span>
-                    <span>{t}</span>
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Accept */}
             <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <input
                 id="acceptTerms"
@@ -175,66 +167,61 @@ export default function Summary() {
               />
 
               <div className="text-sm text-slate-600 dark:text-slate-400">
-                <span>J&apos;accepte les </span>
+                <span>{t("summary.acceptPrefix")} </span>
                 <button
                   type="button"
                   onClick={() => setShowTerms(true)}
                   className="font-medium text-primary hover:underline"
                 >
-                  conditions générales de vente
+                  {t("summary.saleTerms")}
                 </button>
-                <span> et la </span>
-                <button
-                  type="button"
-                  className="font-medium text-primary hover:underline"
-                >
-                  politique de confidentialité
+                <span> {t("summary.and")} </span>
+                <button type="button" className="font-medium text-primary hover:underline">
+                  {t("footer.privacy")}
                 </button>
                 <span>.</span>
               </div>
             </div>
 
-            {/* Buttons */}
             <div className="flex flex-col gap-4 sm:flex-row">
               <Link
                 to={`/reservation/info/${id}?${qs}`}
                 className="flex-1 rounded-xl border border-slate-200 px-6 py-4 text-center font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
               >
-                Retour
+                {t("common.back")}
               </Link>
 
               <button
                 onClick={goConfirm}
-                className={`flex-1 rounded-xl bg-primary px-6 py-4 text-center font-bold text-white transition-colors hover:bg-primary/90 shadow-lg shadow-primary/20 ${
+                className={`flex-1 rounded-xl bg-primary px-6 py-4 text-center font-bold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90 ${
                   accept ? "" : "pointer-events-none opacity-50"
                 }`}
               >
-                Continuer
+                {t("common.continue")}
               </button>
             </div>
           </div>
 
-          {/* Right summary */}
           <div className="lg:col-span-1">
             <div className="sticky top-24 flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <h3 className="mb-2 text-lg font-bold text-slate-900 dark:text-white">
-                Résumé des coûts
+                {t("summary.costsTitle")}
               </h3>
 
               <div className="space-y-4">
                 <div className="flex justify-between text-sm">
                   <span className="text-slate-600 dark:text-slate-400">
-                    Prix par jour (x{days} jours)
+                    {t("summary.pricePerDay")} (x{days} {t("common.days")})
                   </span>
                   <span className="font-medium text-slate-900 dark:text-white">
-                    {price} MAD
+                    {price} {t("currency.mad")}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-sm">
-                  <span className="text-slate-600 dark:text-slate-400">TVA (20%)</span>
+                  <span className="text-slate-600 dark:text-slate-400">{t("summary.vat")}</span>
                   <span className="font-medium text-slate-900 dark:text-white">
-                    {tva} MAD
+                    {tva} {t("currency.mad")}
                   </span>
                 </div>
 
@@ -243,10 +230,10 @@ export default function Summary() {
                 <div className="flex items-end justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                      Total à payer
+                      {t("summary.totalToPay")}
                     </p>
                     <p className="text-3xl font-black tracking-tighter text-primary">
-                      {total} MAD
+                      {total} {t("currency.mad")}
                     </p>
                   </div>
                 </div>
@@ -259,10 +246,9 @@ export default function Summary() {
                       calendar_today
                     </span>
                     <div>
-                      <p className="text-xs text-slate-500">Dates</p>
+                      <p className="text-xs text-slate-500">{t("summary.dates")}</p>
                       <p className="text-sm font-bold text-slate-900 dark:text-white">
-                        {sp.get("from")} {sp.get("fromTime")} – {sp.get("to")}{" "}
-                        {sp.get("toTime")}
+                        {sp.get("from")} {sp.get("fromTime")} – {sp.get("to")} {sp.get("toTime")}
                       </p>
                     </div>
                   </div>
@@ -272,9 +258,9 @@ export default function Summary() {
                       near_me
                     </span>
                     <div>
-                      <p className="text-xs text-slate-500">Lieu</p>
+                      <p className="text-xs text-slate-500">{t("summary.place")}</p>
                       <p className="text-sm font-bold text-slate-900 dark:text-white">
-                        Aéroport Mohammed V, Casablanca
+                        {t("summary.placeValue")}
                       </p>
                     </div>
                   </div>
@@ -285,7 +271,7 @@ export default function Summary() {
                 to={`/search?${qs}`}
                 className="mt-2 text-center text-sm font-bold text-primary hover:underline"
               >
-                Modifier la recherche
+                {t("summary.editSearch")}
               </Link>
             </div>
           </div>
