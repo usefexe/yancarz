@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 function addDays(dateString, days) {
@@ -30,8 +30,13 @@ export default function Home() {
   useEffect(() => {
     async function fetchCities() {
       try {
-        const res = await fetch("https://yancarz-be.azurewebsites.net/api/shared/City");
-        if (!res.ok) throw new Error("Failed to fetch cities");
+        const res = await fetch("/api/shared/Place", {
+          headers: {
+            accept: "*/*",
+          },
+        });
+
+        if (!res.ok) throw new Error("Failed to fetch places");
 
         const data = await res.json();
 
@@ -44,10 +49,10 @@ export default function Home() {
           if (typeof data[0] === "object") {
             const mappedCities = data
               .map((item, index) => ({
-                id: item.id || index,
-                name: item.name || item.cityName || item.label,
+                id: item.id || String(index),
+                name: item.name || item.cityName || item.label || "",
               }))
-              .filter((item) => item.name);
+              .filter((item) => item.id && item.name);
 
             if (mappedCities.length > 0) {
               setCities(mappedCities);
@@ -55,8 +60,11 @@ export default function Home() {
             }
           }
         }
+
+        setCities([]);
       } catch (error) {
-        console.error("Error fetching cities:", error);
+        console.error("Error fetching places:", error);
+        setCities([]);
       } finally {
         setLoadingCities(false);
       }
@@ -64,6 +72,8 @@ export default function Home() {
 
     fetchCities();
   }, []);
+
+  const defaultCityId = useMemo(() => cities[0]?.id || "", [cities]);
 
   const features = [
     {
@@ -120,9 +130,19 @@ export default function Home() {
                 }
 
                 const fd = new FormData(e.currentTarget);
+                const placeId = String(fd.get("city") || "");
+                const selectedPlace = cities.find((c) => String(c.id) === placeId);
+
                 const params = new URLSearchParams();
 
-                ["city", "from", "fromTime", "to", "toTime"].forEach((k) => {
+                if (placeId) {
+                  params.set("pickupLocationId", placeId);
+                  params.set("dropOffLocationId", placeId);
+                  params.set("pickupName", selectedPlace?.name || "");
+                  params.set("dropOffName", selectedPlace?.name || "");
+                }
+
+                ["from", "fromTime", "to", "toTime"].forEach((k) => {
                   const v = fd.get(k);
                   if (v) params.set(k, String(v));
                 });
@@ -140,18 +160,20 @@ export default function Home() {
 
                 <select
                   name="city"
-                  defaultValue={cities[0]?.name || ""}
+                  defaultValue={defaultCityId}
                   disabled={loadingCities}
                   className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
                   {loadingCities ? (
-                    <option>{t("common.loading")}</option>
-                  ) : (
+                    <option value="">{t("common.loading")}</option>
+                  ) : cities.length > 0 ? (
                     cities.map((city) => (
-                      <option key={city.id} value={city.name}>
+                      <option key={city.id} value={city.id}>
                         {city.name}
                       </option>
                     ))
+                  ) : (
+                    <option value="">{t("home.city")}</option>
                   )}
                 </select>
               </div>
@@ -179,8 +201,8 @@ export default function Home() {
                     className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
                     {[
-                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
-                      "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+                      "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00",
+                      "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00",
                     ].map((tme) => (
                       <option key={tme} value={tme}>
                         {tme}
@@ -213,8 +235,8 @@ export default function Home() {
                     className="w-[88px] rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
                     {[
-                      "08:00","09:00","10:00","11:00","12:00","13:00","14:00",
-                      "15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00",
+                      "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00",
+                      "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00",
                     ].map((tme) => (
                       <option key={tme} value={tme}>
                         {tme}
@@ -287,7 +309,7 @@ export default function Home() {
             {destinations.map((c) => (
               <Link
                 key={c.city}
-                to={`/search?city=${encodeURIComponent(c.city)}&from=2026-03-12&fromTime=09:00&to=2026-03-15&toTime=18:00`}
+                to={`/search?pickupLocationId=${encodeURIComponent(defaultCityId)}&dropOffLocationId=${encodeURIComponent(defaultCityId)}&pickupName=${encodeURIComponent(c.city)}&dropOffName=${encodeURIComponent(c.city)}&from=2026-03-12&fromTime=09:00&to=2026-03-15&toTime=18:00`}
                 className="group relative aspect-[4/3] overflow-hidden rounded-2xl"
               >
                 <div
