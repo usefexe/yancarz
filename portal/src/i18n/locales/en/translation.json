@@ -149,6 +149,7 @@
     "title2": "with ease",
     "subtitle": "Compare offers from the best agencies in Morocco and book your ideal vehicle in just a few clicks.",
     "city": "City",
+    "placePlaceholder": "Enter location",
     "pickupDate": "Pick-up date",
     "returnDate": "Return date",
     "search": "Search",
@@ -158,7 +159,9 @@
     "destinationsSubtitle": "Rent a car in the main cities of Morocco",
     "from": "From",
     "errors": {
-      "minReturnDate": "The return date must be at least 3 days after the pick-up date."
+      "minReturnDate": "The return date must be at least 1 day after the pick-up date.",
+      "pastDate": "The departure date cannot be in the past.",
+      "invalidReturnDate": "The return date must be after the departure date."
     },
     "features": {
       "bestPrices": {

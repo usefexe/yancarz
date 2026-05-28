@@ -4,13 +4,5 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-    server: {
-    proxy: {
-      "/api": {
-        target: "https://yancarz-be.azurewebsites.net",
-        changeOrigin: true,
-        secure: true,
-      },
-    },
-  },
+  // No dev proxy: frontend uses absolute API base URL
 });

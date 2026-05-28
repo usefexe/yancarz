@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { apiUrl } from "../../config/api";
 
-const API_URL = "/api/portal/Agency"
+const API_URL = apiUrl("/api/portal/Agency");
 export const fetchAgencies = createAsyncThunk(
   "agencies/fetchAgencies",
   async (_, thunkAPI) => {

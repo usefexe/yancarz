@@ -116,11 +116,11 @@ export default function Navbar() {
           {/* Brand */}
           <div className={`flex min-w-0 items-center ${isRTL ? "order-3" : ""}`}>
             <NavLink to="/" className="group inline-flex items-center gap-2">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/20 transition group-hover:bg-primary/15 dark:bg-primary/15">
-                <span className="material-symbols-outlined text-xl text-primary">
-                  directions_car
-                </span>
-              </span>
+              <img
+                src="/logo.png"
+                alt="YanCarz"
+                className="h-15 w-auto object-contain transition-transform duration-700 ease-in-out group-hover:animate-logo-float"
+              />
               <div className="min-w-0">
                 <div className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
                   YanCarz
@@ -152,9 +152,8 @@ export default function Navbar() {
 
           {/* Right actions */}
           <div
-            className={`flex min-w-0 items-center gap-2 ${
-              isRTL ? "order-1" : ""
-            }`}
+            className={`flex min-w-0 items-center gap-2 ${isRTL ? "order-1" : ""
+              }`}
           >
             {/* Language (desktop only) */}
             <div className="relative hidden md:block" ref={langRef}>
@@ -178,9 +177,8 @@ export default function Navbar() {
               {langOpen && (
                 <div
                   role="menu"
-                  className={`absolute mt-2 w-52 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.12)] ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 ${
-                    isRTL ? "left-0" : "right-0"
-                  }`}
+                  className={`absolute mt-2 w-52 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.12)] ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 ${isRTL ? "left-0" : "right-0"
+                    }`}
                 >
                   <div className="px-4 py-3">
                     <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -196,11 +194,10 @@ export default function Navbar() {
                         role="menuitem"
                         type="button"
                         onClick={() => changeLanguage(lang.code)}
-                        className={`flex w-full items-center justify-between px-4 py-3 text-sm font-medium transition ${
-                          active
-                            ? "bg-primary/10 text-primary"
-                            : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-                        }`}
+                        className={`flex w-full items-center justify-between px-4 py-3 text-sm font-medium transition ${active
+                          ? "bg-primary/10 text-primary"
+                          : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                          }`}
                       >
                         <span className="flex items-center gap-3">
                           <span className={`fi fi-${lang.flag}`} />
@@ -273,9 +270,8 @@ export default function Navbar() {
                 {profileOpen && (
                   <div
                     role="menu"
-                    className={`absolute mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.12)] ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 ${
-                      isRTL ? "left-0" : "right-0"
-                    }`}
+                    className={`absolute mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.12)] ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 ${isRTL ? "left-0" : "right-0"
+                      }`}
                   >
                     <div className="flex items-center gap-3 px-4 py-4">
                       <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-sm font-black text-white">
@@ -301,7 +297,7 @@ export default function Navbar() {
                           setProfileOpen(false);
                           navigate("/profile?tab=profile");
                         }}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
                       >
                         <span className="material-symbols-outlined text-[20px] text-slate-500">
                           person
@@ -315,7 +311,7 @@ export default function Navbar() {
                           setProfileOpen(false);
                           navigate("/profile?tab=reservations");
                         }}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
                       >
                         <span className="material-symbols-outlined text-[20px] text-slate-500">
                           event_note
@@ -329,7 +325,7 @@ export default function Navbar() {
                           setProfileOpen(false);
                           navigate("/profile?tab=preferences");
                         }}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
                       >
                         <span className="material-symbols-outlined text-[20px] text-slate-500">
                           settings
@@ -420,11 +416,10 @@ export default function Navbar() {
                     key={lang.code}
                     type="button"
                     onClick={() => changeLanguage(lang.code)}
-                    className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition ${
-                      active
-                        ? "border-primary/30 bg-primary/10 text-primary"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-                    }`}
+                    className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition ${active
+                      ? "border-primary/30 bg-primary/10 text-primary"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                      }`}
                   >
                     <span className={`fi fi-${lang.flag}`} />
                     <span>{lang.label}</span>

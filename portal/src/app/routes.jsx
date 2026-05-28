@@ -26,7 +26,7 @@ export const router = createBrowserRouter([
       { path: "login", element: <Login /> },
       { path: "profile", element: <Profile /> },
       { path: "agences", element: <Agencies /> },
-      {path: "/register",element: <Register />},
+      { path: "register", element: <Register /> },
 
       // ✅ Reservation flow
       { path: "reservation/info/:id", element: <Info /> },

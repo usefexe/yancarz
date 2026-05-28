@@ -150,6 +150,7 @@
     "title2": "en toute simplicité",
     "subtitle": "Comparez les offres des meilleures agences au Maroc et réservez votre véhicule idéal en quelques clics.",
     "city": "Ville",
+    "placePlaceholder": "Saisir l'emplacement",
     "pickupDate": "Date de départ",
     "returnDate": "Date de retour",
     "search": "Rechercher",
@@ -159,7 +160,9 @@
     "destinationsSubtitle": "Louez une voiture dans les principales villes du Maroc",
     "from": "À partir de",
     "errors": {
-      "minReturnDate": "La date de retour doit être au moins 3 jours après la date de départ."
+      "minReturnDate": "La date de retour doit être au moins 1 jour après la date de départ.",
+      "pastDate": "La date de départ ne peut pas être dans le passé.",
+      "invalidReturnDate": "La date de retour doit être après la date de départ."
     },
     "features": {
       "bestPrices": {

@@ -1,17 +1,27 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { getCarById } from "../../data/cars";
 import TermsModal from "../../components/TermsModal";
+import { useCarById } from "../../hooks/useCarById";
+
+function computeDays(from, to) {
+  if (!from || !to) return 1;
+  const start = new Date(from);
+  const end = new Date(to);
+  const diff = Math.floor(
+    (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)
+  );
+  return Math.max(diff || 1, 1);
+}
 
 export default function Summary() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const [sp] = useSearchParams();
-  const car = getCarById(id);
+  const { car, loading: carLoading, error: carError } = useCarById(id);
 
-  const days = 3;
+  const days = computeDays(sp.get("from"), sp.get("to"));
   const price = (car?.pricePerDay ?? 0) * days;
   const tva = Math.round(price * 0.2);
   const total = price + tva;
