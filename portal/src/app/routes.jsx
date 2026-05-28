@@ -7,6 +7,7 @@ import Details from "../pages/Details";
 import Login from "../pages/Login";
 import Profile from "../pages/Profile";
 import Agencies from "../pages/Agencies";
+import Register from "../pages/Register";
 
 // reservation pages
 import Info from "../pages/reservation/Info";
@@ -25,6 +26,7 @@ export const router = createBrowserRouter([
       { path: "login", element: <Login /> },
       { path: "profile", element: <Profile /> },
       { path: "agences", element: <Agencies /> },
+      { path: "register", element: <Register /> },
 
       // ✅ Reservation flow
       { path: "reservation/info/:id", element: <Info /> },

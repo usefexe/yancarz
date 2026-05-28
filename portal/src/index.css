@@ -1,18 +1,26 @@
 @import "tailwindcss";
-/* Primary color */
-.bg-primary {
-  background-color: #10a24b;
+
+@theme {
+  /* colors */
+  --color-primary: #10a24b;
+  --color-background-light: #f6f8f7;
+  --color-background-dark: #112117;
+
+  /* font */
+  --font-display: "Inter", sans-serif;
+
+  /* border radius */
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
 }
 
-.text-primary {
-  color: #10a24b;
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
 }
 
-/* Backgrounds */
-.bg-background-light {
-  background-color: #f6f8f7;
-}
-
-.bg-background-dark {
-  background-color: #112117;
+.animate-logo-float {
+  animation: logo-float 2s ease-in-out infinite;
 }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"><title>Rapport QA - Intégration Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-900">
+    <nav class="p-6 border-b bg-white flex justify-between items-center">
+        <div class="flex items-center gap-3 font-bold text-2xl text-indigo-600"><i class="fas fa-car-side"></i> YanCarz Portal</div>
+        <div class="space-x-8 text-xs uppercase font-bold text-slate-500">
+            <a href="test_unitaires_portal.html">Unitaire</a>
+            <a href="test_integration_portal.html" class="text-indigo-600 border-b-2 border-indigo-600 pb-1">Intégration</a>
+            <a href="test_e2e_portal.html">End-to-End</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto py-12 px-6">
+        <h1 class="text-4xl font-black mb-8 text-indigo-900">Rapport de Robustesse & Bugs</h1>
+
+        <!-- BUG 1 : SÉCURITÉ -->
+        <div class="bg-red-50 border-2 border-red-600 p-8 rounded-3xl mb-10 shadow-xl shadow-red-200/50">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="bg-red-600 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase">Critique</span>
+                    <h3 class="text-2xl font-bold text-red-900 mt-3 italic underline">Faille de Sécurité : Accès URL Success</h3>
+                    <p class="text-red-700 mt-4 leading-relaxed font-medium">
+                        Une faille majeure de navigation permet d'accéder à l'écran de confirmation <strong>(/reservation/success)</strong> directement via la barre d'adresse sans aucune réservation active.
+                    </p>
+                </div>
+                <i class="fas fa-user-shield text-red-600 text-6xl opacity-30 animate-pulse"></i>
+            </div>
+        </div>
+
+        <!-- BUG 2 : LOGIQUE -->
+        <div class="bg-orange-50 border-2 border-orange-500 p-8 rounded-3xl mb-10 shadow-xl shadow-orange-200/50">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase">Majeur</span>
+                    <h3 class="text-2xl font-bold text-orange-900 mt-3 italic underline">Anomalie Logique : Dates de Location</h3>
+                    <p class="text-orange-800 mt-4 leading-relaxed font-medium">
+                        Le moteur de recherche accepte des périodes de location incohérentes. Une réservation dont le <strong>retour est antérieur au départ</strong> est validée par le système.
+                    </p>
+                </div>
+                <i class="fas fa-clock-rotate-left text-orange-500 text-6xl opacity-30"></i>
+            </div>
+        </div>
+
+        <!-- POINT OK -->
+        <div class="bg-white border-2 border-emerald-500 p-6 rounded-2xl flex justify-between items-center shadow-lg">
+            <div>
+                <h3 class="font-bold text-emerald-800 text-xl">Conformité Juridique CGV</h3>
+                <p class="text-slate-500 text-sm">Verrouillage dynamique du tunnel de réservation confirmé.</p>
+            </div>
+            <i class="fas fa-check-double text-emerald-500 text-3xl"></i>
+        </div>
+    </main>
+</body>
+</html>
